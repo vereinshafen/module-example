@@ -1,0 +1,146 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      app_ref:
+        description: 'Branch or tag of Vereinshafen to test against (empty: newest version tag, else wcc/milestone-1)'
+        required: false
+        default: ''
+  workflow_call:
+    inputs:
+      app_ref:
+        description: 'Branch or tag of Vereinshafen to test against (empty: newest version tag, else wcc/milestone-1)'
+        type: string
+        required: false
+        default: ''
+  schedule:
+    - cron: '17 4 * * 1'
+
+permissions:
+  contents: read
+
+env:
+  APP_SECRET: not-a-secret-only-for-ci
+  APP_URL: http://localhost
+  PHP_EXTENSIONS: pdo_pgsql, pdo_mysql, intl, zip, bcmath, gd, sodium, mbstring, dom
+  APP_REPOSITORY: webcodingcat/vereinshafen
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.database }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [postgresql, mariadb]
+    services:
+      postgresql:
+        image: postgres:19
+        env:
+          POSTGRES_USER: vereinshafen
+          POSTGRES_PASSWORD: vereinshafen
+          POSTGRES_DB: vereinshafen_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U vereinshafen"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+      mariadb:
+        image: mariadb:12.3
+        env:
+          MARIADB_USER: vereinshafen
+          MARIADB_PASSWORD: vereinshafen
+          MARIADB_DATABASE: vereinshafen_test
+          MARIADB_ROOT_PASSWORD: vereinshafen
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - name: Pick the version of Vereinshafen
+        id: pick
+        shell: bash
+        env:
+          APP_REF: ${{ inputs.app_ref }}
+        run: |
+          if [ -n "$APP_REF" ]; then
+            echo "ref=$APP_REF" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tags=$(git ls-remote --tags --refs "https://github.com/${APP_REPOSITORY}.git")
+          tag=$(printf '%s\n' "$tags" \
+            | sed -n 's#.*refs/tags/\(v[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$#\1#p' \
+            | sort -V | tail -n 1)
+          echo "ref=${tag:-wcc/milestone-1}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.APP_REPOSITORY }}
+          ref: ${{ steps.pick.outputs.ref }}
+      - uses: actions/checkout@v7
+        with:
+          path: modules/example
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          coverage: none
+          tools: composer:v2
+      - run: cp .env.example .env
+      - name: Select the database
+        run: |
+          if [ "${{ matrix.database }}" = "mariadb" ]; then
+            echo 'DATABASE_URL=mysql://vereinshafen:vereinshafen@127.0.0.1:3306/vereinshafen?serverVersion=12.3.0-MariaDB&charset=utf8mb4' >> "$GITHUB_ENV"
+          else
+            echo 'DATABASE_URL=postgresql://vereinshafen:vereinshafen@127.0.0.1:5432/vereinshafen?serverVersion=19&charset=utf8' >> "$GITHUB_ENV"
+          fi
+      - run: composer install --no-interaction --no-progress
+      - run: bin/phpunit modules/example/tests
+
+  lint:
+    name: Code style and static analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATABASE_URL: postgresql://vereinshafen:vereinshafen@127.0.0.1:5432/vereinshafen?serverVersion=19&charset=utf8
+    steps:
+      - name: Pick the version of Vereinshafen
+        id: pick
+        shell: bash
+        env:
+          APP_REF: ${{ inputs.app_ref }}
+        run: |
+          if [ -n "$APP_REF" ]; then
+            echo "ref=$APP_REF" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tags=$(git ls-remote --tags --refs "https://github.com/${APP_REPOSITORY}.git")
+          tag=$(printf '%s\n' "$tags" \
+            | sed -n 's#.*refs/tags/\(v[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$#\1#p' \
+            | sort -V | tail -n 1)
+          echo "ref=${tag:-wcc/milestone-1}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.APP_REPOSITORY }}
+          ref: ${{ steps.pick.outputs.ref }}
+      - uses: actions/checkout@v7
+        with:
+          path: modules/example
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          coverage: none
+          tools: composer:v2
+      - run: cp .env.example .env
+      - run: composer install --no-interaction --no-progress
+      - run: vendor/bin/php-cs-fixer check --diff modules/example
+      - run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G modules/example

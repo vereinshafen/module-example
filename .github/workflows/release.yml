@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Release
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Keep the annotation of the tag
+        run: git fetch --force --tags origin
+      - name: Compare the tag with the versions in the files
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          in_composer=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' composer.json | head -n 1)
+          in_class=$(sed -n "s/.*return '\([0-9][0-9.]*\)';.*/\1/p" src/ExampleModule.php | head -n 1)
+          if [ "$in_composer" != "$version" ] || [ "$in_class" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME, composer.json $in_composer, ExampleModule.php $in_class: they must be equal." >&2
+            exit 1
+          fi
+      - name: Build the archive and create the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip="vereinshafen-example-${GITHUB_REF_NAME#v}.zip"
+          git archive --format=zip --prefix=example/ -o "$zip" "$GITHUB_REF_NAME"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$zip" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$zip" --verify-tag --notes-from-tag --title "$GITHUB_REF_NAME"
+          fi

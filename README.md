@@ -1,0 +1,48 @@
+# Beispielmodul für Vereinshafen
+
+Dieses Modul zeigt, wie ein Modul für [Vereinshafen](https://github.com/webcodingcat/vereinshafen) aufgebaut ist: eine Seite mit Notizen, eine Karte auf der Startseite, ein Menüeintrag, ein Befehl, eine E-Mail-Vorlage, eine Erweiterung des Mitgliederformulars und eigene Tabellen mit Migrationen. Kopiere es als Ausgangspunkt für ein eigenes Modul.
+
+## Ein Release installieren
+
+1. Lade `vereinshafen-example-X.Y.Z.zip` von der Seite der [Releases](https://github.com/webcodingcat/vereinshafen-example-module/releases) herunter.
+2. Entpacke das Archiv. Es enthält den Ordner `example`.
+3. Kopiere den Ordner in den Modulordner deiner Installation und öffne die Modulseite von Vereinshafen oder starte `vereinshafen:update`. Das Modul erscheint dort ausgeschaltet und kann eingeschaltet werden.
+
+`requires-core` in der `composer.json` nennt die Versionen von Vereinshafen, zu denen das Modul passt.
+
+## Tests ausführen
+
+Die Tests laufen in einer Kopie der Anwendung:
+
+```sh
+git clone https://github.com/webcodingcat/vereinshafen.git
+git clone https://github.com/webcodingcat/vereinshafen-example-module.git vereinshafen/modules/example
+cd vereinshafen
+cp .env.example .env
+```
+
+Fülle in der neuen `.env` die beiden leeren Werte aus. Für die Tests genügen diese:
+
+```sh
+APP_SECRET=nur-fuer-die-entwicklung
+DATABASE_URL="postgresql://vereinshafen:vereinshafen@db:5432/vereinshafen?serverVersion=19&charset=utf8"
+```
+
+Danach:
+
+```sh
+docker compose -f compose.tools.yaml run --rm php composer install
+docker compose -f compose.tools.yaml run --rm php bin/phpunit modules/example/tests
+docker compose -f compose.tools.yaml run --rm php vendor/bin/php-cs-fixer check --diff modules/example
+docker compose -f compose.tools.yaml run --rm php vendor/bin/phpstan analyse --no-progress --memory-limit=1G modules/example
+```
+
+Bis zum ersten Release von Vereinshafen liegt die Anwendung im Zweig `wcc/milestone-1`: Klone sie mit `git clone -b wcc/milestone-1 ...`.
+
+## Handbuch
+
+Wie man ein Modul schreibt und in einem eigenen Repository pflegt, steht im [Entwicklerhandbuch](https://github.com/webcodingcat/vereinshafen/blob/main/docs/dev/index.md) von Vereinshafen, bis zu dessen erstem Release im [Zweig `wcc/milestone-1`](https://github.com/webcodingcat/vereinshafen/blob/wcc/milestone-1/docs/dev/index.md).
+
+## Lizenz
+
+AGPL-3.0-or-later, siehe `LICENSE`.
