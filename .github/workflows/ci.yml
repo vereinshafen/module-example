@@ -28,7 +28,7 @@ env:
   APP_SECRET: not-a-secret-only-for-ci
   APP_URL: http://localhost
   PHP_EXTENSIONS: pdo_pgsql, pdo_mysql, intl, zip, bcmath, gd, sodium, mbstring, dom
-  APP_REPOSITORY: webcodingcat/vereinshafen
+  APP_REPOSITORY: vereinshafen/vereinshafen
 
 jobs:
   tests:

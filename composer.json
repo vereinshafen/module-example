@@ -1,5 +1,5 @@
 {
-    "name": "webcodingcat/vereinshafen-example",
+    "name": "vereinshafen/module-example",
     "description": "Example module of Vereinshafen: a page with notes. Copy it as the starting point of a module.",
     "type": "vereinshafen-module",
     "license": "AGPL-3.0-or-later",
