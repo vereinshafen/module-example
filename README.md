@@ -1,6 +1,17 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/branding/banner-dark.png">
+  <img alt="Vereinshafen" src=".github/branding/banner-light.png" width="480">
+</picture>
+
+[![CI](https://github.com/vereinshafen/module-example/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vereinshafen/module-example/actions/workflows/ci.yml)
+[![Lizenz](https://img.shields.io/github/license/vereinshafen/module-example)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/vereinshafen/module-example)](https://github.com/vereinshafen/module-example/releases)
+
 # Beispielmodul für Vereinshafen
 
 Dieses Modul zeigt, wie ein Modul für [Vereinshafen](https://github.com/vereinshafen/vereinshafen) aufgebaut ist: eine Seite mit Notizen, eine Karte auf der Startseite, ein Menüeintrag, ein Befehl, eine E-Mail-Vorlage, eine Erweiterung des Mitgliederformulars und eigene Tabellen mit Migrationen. Kopiere es als Ausgangspunkt für ein eigenes Modul.
+
+![Die Seite des Beispielmoduls in Vereinshafen](.github/branding/example.png)
 
 ## Ein Release installieren
 
