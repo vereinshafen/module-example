@@ -4,8 +4,8 @@ namespace Vereinshafen\Example;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
-use Twig\Environment;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Twig\Environment;
 use Vereinshafen\Core\Dashboard\DashboardWidgetInterface;
 use Vereinshafen\Core\Dashboard\DashboardWidgetSize;
 
