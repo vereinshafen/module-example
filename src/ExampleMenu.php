@@ -9,6 +9,6 @@ final class ExampleMenu implements MenuContributorInterface
 {
     public function items(): iterable
     {
-        yield new MenuItem('menu', 'example', 'example_index', 'inbox', right: ExampleModule::USE);
+        yield new MenuItem('menu', 'example', 'example_index', 'inbox', right: ExampleModule::USE, children: [new MenuItem('mail.name', 'example', 'example_mail', 'inbox', right: ExampleModule::USE)]);
     }
 }
