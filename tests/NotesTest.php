@@ -75,11 +75,7 @@ final class NotesTest extends ModuleTestCase
     public function NOTE_03_EmptyOrLongNoteRefused(string $text, ?string $message): void
     {
         $client = self::startExample();
-        $page = $client->request('GET', '/example');
-        $field = $page->filter('[name="text"], [name$="[text]"]')->attr('name');
-        self::assertNotNull($field);
-
-        $page = $client->submit($page->selectButton('Speichern')->form(), [$field => $text]);
+        $page = self::sendField($client, '/example', 'text', $text);
 
         if ($message === null) {
             self::assertResponseRedirects('/example', 303);
