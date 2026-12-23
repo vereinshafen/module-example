@@ -9,7 +9,6 @@ use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\HttpKernel\Profiler\Profile;
 use Symfony\Component\Translation\DataCollector\TranslationDataCollector;
 use Symfony\Component\Translation\DataCollectorTranslator;
-use Symfony\Component\Translation\TranslatorBagInterface;
 use Symfony\Component\VarDumper\Cloner\Data;
 use Vereinshafen\Core\Schema\MigrationRunner;
 use Vereinshafen\Core\Security\Admin;
@@ -134,7 +133,8 @@ trait ExampleFixture
     /**
      * The rules of GermanTexts::assertTextsAreGerman() for the domain "example" (call $client->enableProfiler()
      * before the request), with one exception: a text the module already translated from its German file
-     * (a value of the domain "example" for "de") and that the form looks up a second time is not counted
+     * (the translation of a message collected as defined for "de" in the domain "example") and that the form looks up
+     * a second time, so that it is missing, is not counted
      * as missing; that text must then stand on the page.
      */
     protected static function assertPageIsGerman(KernelBrowser $client): void
@@ -148,9 +148,12 @@ trait ExampleFixture
         self::assertIsArray($messages);
         self::assertContains('example', array_column($messages, 'domain'), 'The page shows no text of the module.');
 
-        $translator = $client->getContainer()->get('translator');
-        self::assertInstanceOf(TranslatorBagInterface::class, $translator);
-        $german = array_values($translator->getCatalogue('de')->all('example'));
+        $german = [];
+        foreach ($messages as $message) {
+            if ($message['state'] === DataCollectorTranslator::MESSAGE_DEFINED && $message['locale'] === 'de' && $message['domain'] === 'example') {
+                $german[] = $message['translation'];
+            }
+        }
 
         $wrong = [];
         $translated = [];
@@ -158,7 +161,7 @@ trait ExampleFixture
             if ($message['state'] === DataCollectorTranslator::MESSAGE_DEFINED && $message['locale'] === 'de') {
                 continue;
             }
-            if (in_array($message['id'], $german, true)) {
+            if ($message['state'] === DataCollectorTranslator::MESSAGE_MISSING && in_array($message['id'], $german, true)) {
                 $translated[] = (string) $message['id'];
                 continue;
             }
