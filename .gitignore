@@ -1,1 +1,5 @@
 /vendor/
+/.env
+/.project/phases/
+/.project/research/experiments/
+/.claude/worktrees/
