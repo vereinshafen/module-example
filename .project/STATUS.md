@@ -1,4 +1,4 @@
-STATUS: READY
+STATUS: IN_PROGRESS
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -10,7 +10,7 @@ STATUS: READY
      in DECISIONS.md. -->
 
 - Milestone: 1
-- Phase: -
+- Phase: 01
 - Base branch: wcc/milestone-1
 - Last done: adopted at e635f73; the setup passed (tests, code style, static analysis, worktrees)
 - Next: phase 01
@@ -32,7 +32,11 @@ STATUS: READY
      /wcc:project asks them before it builds and takes answers any
      time. -->
 
-- none
+- Q1 (phase 01, plan 01-06): Should the module hand its error messages to the forms as translation keys instead of finished German texts?
+  - Context: The notes page and the mail page translate "Bitte eine Notiz eingeben.", the 255-character message and "Bitte eine Adresse eingeben." themselves and pass the German text on; the form then looks that text up again, and the application's German-text check reports it as missing. Users see German; the module's test accepts this one case.
+  - Options: 1. Leave it; the test keeps its narrow exception. 2. In a later milestone pass the keys with the module's translation domain, so the application's own check passes unchanged.
+  - Recommendation: 2, because an example module should show the pattern the application's check expects; it is a small code change this milestone does not allow.
+  - Affects: UI-02, NOTE-03, MAIL-02
 
 ## If BLOCKED
 
