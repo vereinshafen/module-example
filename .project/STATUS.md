@@ -1,4 +1,4 @@
-STATUS: DONE
+STATUS: READY
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -13,7 +13,7 @@ STATUS: DONE
 - Phase: -
 - Base branch: wcc/milestone-1
 - Last done: 01 Every requirement of milestone 1 now has an automated test named with its ID; all 36 module tests pass, and no module code changed.
-- Next: release of milestone 1 (CI green on PostgreSQL and MariaDB at 59895b5)
+- Next: phase 02 (settings card and slots), then 03; the release of milestone 1 follows them
 
 ## Open manual checks
 

@@ -19,9 +19,9 @@ how a module is tested inside the application, and how it is released.
 
 ## Goals
 
-1. A module author finds the extension points of Vereinshafen that a
-   module can use shown once each, in working code that is small enough to read
-   and to copy.
+1. A module author finds each extension point on the application's own
+   list of extension points shown once, in working code that is small
+   enough to read and to copy.
 2. The module keeps working with the current Vereinshafen: its tests run
    against the newest version of the application every week, on both
    databases the application supports. A break after a change of the
@@ -52,8 +52,8 @@ the card as a dashboard widget):
 The architecture is designed for this target vision; only the first version
 is built for now.
 
-- The module shows every extension point Vereinshafen offers to modules;
-  when the application gains one, the module gains its example.
+- The module shows every extension point on the list the application
+  keeps of them; when that list gains one, the module gains its example.
 - Every example has a test, so the module also shows how each kind of
   extension is tested.
 - The module shows the practice the application expects from modules,
@@ -72,7 +72,10 @@ is built for now.
 
 ## Possible later (neither goal nor ruled out)
 
-- none
+- Examples for what the application documents for modules outside its
+  list of extension points: login accounts of a module, a replaced mail
+  delivery. Left out for now, because a module people switch on to try it
+  should not add a login or take over the mail of the installation.
 
 ## Constraints
 
@@ -80,7 +83,7 @@ is built for now.
   own: language, framework, database layer and test tools are those of the
   application, in its versions.
 - It builds only on what the application offers to modules, and on the
-  members module only while that module is switched on.
+  members module and the finance module only while each is switched on.
 - It works on PostgreSQL and MariaDB.
 - The code is English, and so is the output of the console command. The
   texts users see in the browser and in mails are German, and so is

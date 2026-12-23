@@ -37,6 +37,10 @@ sets.
   is in its branch `wcc/milestone-1`. Which versions of it fit is in the
   manifest (`extra.vereinshafen.requires-core` in composer.json) and not
   repeated here
+- Homepage of the project, https://vereinshafen.github.io (repository
+  `vereinshafen/vereinshafen.github.io`): from phase 03 the public page of
+  the module loads the image `https://vereinshafen.github.io/logo.svg`
+  from it, which is published there; no account, no credential
 - Developer handbook of Vereinshafen: `docs/dev/index.md` in the repository
   of the application; settles how a module is written, which interfaces the
   application offers to modules and what they mean

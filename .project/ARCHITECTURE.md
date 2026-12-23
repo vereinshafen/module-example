@@ -3,13 +3,28 @@
 ## Overview
 
 The module is one Symfony bundle that Vereinshafen loads from its module
-folder. `ExampleModule` is its manifest: id, version, right, mail template
+folder. `ExampleModule` is its manifest: id, version, rights, mail template
 and the modules it works with. The further classes each implement one extension
 point of the application (the "core", namespace `Vereinshafen\Core`) or of
 the members module (`Vereinshafen\Members`), with the entities, form types
 and helpers they need; the application finds them through
 autoconfiguration. The module keeps two tables of its own and
 reaches nothing of the application except through these interfaces.
+
+The measure for "every extension point" is the application's own list,
+`Vereinshafen\Core\Module\ExtensionPoints::all()`, which its developer
+handbook follows heading by heading. Where each point is shown:
+
+| Extension point (key of the list) | Component |
+|---|---|
+| `route-option-public`, `menu`, `dashboard-widgets` | Navigation and dashboard |
+| `rights` | Manifest and bundle |
+| `lists`, `module-styles`, `file-storage` | Notes |
+| `mail-templates`, `mail-sending` | Mail |
+| `form-extensions`, `messages`, `scheduled-tasks` | Member remarks |
+| `settings-cards`, `slots` | Notice (and the section in Member remarks) |
+| `import-formats` | Statement format |
+| `script-sources` | Manifest and bundle, shown on the public page |
 
 ## Components
 
@@ -19,16 +34,23 @@ reaches nothing of the application except through these interfaces.
 - Interface:
   - `composer.json`: package `vereinshafen/module-example`, type
     `vereinshafen-module`, `version`, `extra.vereinshafen.module` (the
-    manifest class) and `extra.vereinshafen.requires-core` (`^0.1`)
+    manifest class), `extra.vereinshafen.requires-core` (`^0.1`) and,
+    from phase 03, `extra.vereinshafen.sources` with `image`:
+    `https://vereinshafen.github.io`
   - `ExampleModule implements ModuleInterface`: id `example`, name and
     description as translation keys, `version()`, `requires()` empty,
-    `optional()` `members`, the right `example.use` (constant
-    `ExampleModule::USE`), the mail template `example.notes`
+    `optional()` `members` and, from phase 03, `finance`, the rights
+    `example.use` (constant `ExampleModule::USE`) and, from phase 02,
+    `example.configure` (constant `ExampleModule::CONFIGURE`, label
+    "Beispielmodul einstellen", not bound to an area), the mail template
+    `example.notes`
   - `ExampleBundle extends AbstractModuleBundle`: imports
     `config/members.yaml` only when `members` is in the container parameter
-    `vereinshafen.modules.enabled`
+    `vereinshafen.modules.enabled`, and from phase 03 `config/finance.yaml`
+    only when `finance` is
   - `config/services.yaml` registers everything in `src/` except the
-    entities, the bundle, the manifest and `src/Member/`;
+    entities, the bundle, the manifest, `src/Member/` and, from phase 03,
+    `src/Finance/`;
     `config/routes.yaml` loads the three controllers, which the application
     mounts under `/example`
   - The version stands in two places, `composer.json` and
@@ -52,7 +74,23 @@ reaches nothing of the application except through these interfaces.
     `createdAt` (sortable), newest first, with an empty state; rendered by
     the core component `Core:DataList`
   - `assets/styles.css`: the styles of the module
-- Depends on: core (listing, components, layout, access)
+  - From phase 03, a file with a note: `example__note.file_id` (integer,
+    nullable, index `idx_example__note_file`, foreign key
+    `fk_example__note_file` to `core__file` with `ON DELETE SET NULL`),
+    added by a third migration with `ensureColumn`, `ensureIndex` and
+    `ensureForeignKey`. `Note` maps it as a nullable `ManyToOne` to
+    `Vereinshafen\Core\File\StoredFile` with the same index name and
+    `onDelete: 'SET NULL'`; a plain integer would fail the schema test. `NoteType` gains the optional upload field
+    `file` (at most 1 MB, `maxSize: '1Mi'`, with German messages also for
+    the upload limits of the server); a valid post first stores the upload
+    with `FileStorage::store('example', ...)`, which writes at once, then
+    the note with the stored file. The
+    list shows the name of the file as a link to
+    `GET /example/file/{id}` (`example_file`, right `example.use`, `id` of
+    the note), which answers with `FileDownload::response()` and with 404
+    for an unknown note, a note without a file and a file whose content is
+    missing (`FileUnavailableException`)
+- Depends on: core (listing, components, layout, access, file storage)
 
 ### Mail
 
@@ -80,8 +118,64 @@ reaches nothing of the application except through these interfaces.
     `example.notes`, size card, in the default set: the number of notes and
     a link to the page; renders nothing without the right `example.use`
   - `GET /example/about` (`example_about`, route option `public`): open
-    without login, shows a fixed text
+    without login, shows a fixed text and, from phase 03, the image
+    `https://vereinshafen.github.io/logo.svg` with a German alternative
+    text; the manifest names the address under `sources`
 - Depends on: Notes, core (menu, dashboard, access)
+
+### Notice (from phase 02)
+
+- Purpose: the examples of a settings card and of the slots of the core.
+- Interface:
+  - The notice is the setting `example.notice` of the core service
+    `Settings` (a string, at most 255 characters; an empty text removes
+    the notice)
+  - `NoticeSettings implements SettingsContributorInterface`, key
+    `example.notice`, right `example.configure`: the card "Beispielmodul"
+    on `/system/settings` with one text field; `handle()` answers false for a post without the card's own marker
+    field, checks the CSRF token, saves a valid text and returns true. For
+    a longer text it returns false and keeps the message and the entered
+    text for `render()` in the same request. The form carries
+    `data-turbo="false"`, because the settings page answers a refused card
+    with status 200, which Turbo does not show
+  - `ExampleSlots implements SlotContributorInterface` for `core.notice`
+    (the saved notice, escaped, also for a visitor who is not logged in
+    and on the public page of the module; an empty string without one;
+    the application leaves the slot out during setup, restore, update and
+    maintenance) and `core.login` (a link to
+    `example_about`)
+- Depends on: Navigation and dashboard (the public page), core (settings,
+  slots)
+
+### Statement format (from phase 03)
+
+- Purpose: the example of an import format of the finance module. Registered
+  only while the finance module runs, like the member remarks. Doctrine
+  loads every file below `src/` to look for entities, also while finance
+  is off, so the interface of the finance module must be loadable then;
+  it is, because finance is a core module that always runs and its
+  classes are always loadable in PHPUnit.
+- Interface:
+  - `Finance\LinesFormat implements FileFormatInterface`, key
+    `example_lines`, for bank accounts only
+  - The format: a text file in UTF-8 whose first line is
+    `VEREINSHAFEN-EXAMPLE-LINES`; every further line that is not empty is
+    one booking, `<id>;<YYYY-MM-DD>;<cents with sign>;<counterparty>;<purpose>`.
+    `<id>` becomes the `externalId` of the booking, so a booking named
+    again is known. A line with another number of fields, an empty id or one
+    longer than 100 characters (the length of
+    `finance__booking.external_id`), a date or an amount that cannot be
+    read becomes an `UnreadableEntry`
+    with its number, the line of the file with the head line as
+    line 1 and empty lines counted, and a translation key of the domain
+    `example`; the format names no account and no closing balance. A file
+    that is not UTF-8 is refused as a whole with
+    `UnreadableFileException`. The upload field of the finance module
+    suggests only `.xml`, `.zip` and `.csv`, so an example file is named
+    `.csv`
+- Depends on: finance module (`FileFormatInterface`, `ParsedStatement`,
+  `IncomingBooking`, `UnreadableEntry`, `UnreadableFileException`,
+  `AccountKind`)
 
 ### Command
 
@@ -107,10 +201,14 @@ reaches nothing of the application except through these interfaces.
     for that member, so only after a valid member form: stores, changes or, for an empty
     text, removes the remark of that member; on `MemberDeleted`: removes
     the remark
+  - From phase 02, `Member\RemarkSlot implements SlotContributorInterface`
+    for `members.member.detail` (context `member`, a `Vereinshafen\Members\Member\MemberView` with
+    the public `id`): a section with the
+    remark of that member, an empty string while it has none
   - `RemarksTask implements ScheduledTaskInterface`, key `example.remarks`,
     due once a day: dispatches `RemoveOldRemarks` to the transport `async`;
     its handler deletes every remark whose member no longer exists
-- Depends on: members module (form type, events, entity `Member`), core
+- Depends on: members module (form type, events, entity `Member`, `MemberView`), core
   (background tasks)
 
 ### Migrations
@@ -119,7 +217,8 @@ reaches nothing of the application except through these interfaces.
 - Interface: classes in `migrations/`, namespace
   `Vereinshafen\Example\Migrations`, extending `AbstractOwnedMigration` of
   the core, which the application runs per module (`MigrationRunner`); one
-  per table, written with `ensureTable` and `ensureColumn` so they can run
+  per table and one for the column `file_id`, written with `ensureTable`,
+  `ensureColumn`, `ensureIndex` and `ensureForeignKey`, so they can run
   again
 - Depends on: core (schema)
 
@@ -127,19 +226,24 @@ reaches nothing of the application except through these interfaces.
 
 - Purpose: prove the module inside the application and publish it.
 - Interface: `tests/` with test cases built on `ModuleTestCase`,
-  `MembersTestCase` and `SchemaContractTestCase` of the application; the
+  `MembersTestCase`, `FinanceTestCase` (with `modules()` returning
+  `finance` and `example`) and `SchemaContractTestCase` of the application; the
   shared trait `ExampleFixture` (`tests/ExampleFixture.php`) for test cases
   on `ModuleTestCase`, which each test file loads with `require_once`
   because the application does not autoload `Vereinshafen\Example\Tests`;
   the workflows `ci.yml` and `release.yml` as SPEC.md describes them. The
   tests from before the adoption are named after requirement IDs of the
   application (`UI_01`, `MOD_06`, `MOD_09`, `MEM_07`); tests added since
-  are named after the IDs in REQUIREMENTS.md of this project
+  are named after the IDs in REQUIREMENTS.md of this project. The test of
+  MOD-11 holds the keys of `ExtensionPoints::all()` the module has an
+  example for and fails on a key it does not know
 - Depends on: all components
 
 ## Extension to the target vision
 
-- An example for a further extension point: a new class that implements the
+- An example for an extension point the application gains later (MOD-08):
+  the test of MOD-11 fails in the weekly CI run as soon as the application
+  lists it; then a new class that implements the
   interface of the application, registered by the existing
   `config/services.yaml`, with its texts in `translations/example.de.yaml`
   and its test in `tests/`. The application does not change; in the
@@ -155,4 +259,15 @@ reaches nothing of the application except through these interfaces.
 
 ## Verified assumptions
 
-- none: nothing was tried for the adoption; the code is as it was found.
+- Nothing was tried for the adoption; the code is as it was found.
+- Checked on 2026-12-24 by reading the application at its branch
+  `wcc/milestone-1`, for phases 02 and 03: a module can add a settings
+  card and use the core service `Settings`; `core.notice` and
+  `core.login` are rendered for a visitor who is not logged in; a
+  migration of a module may add a foreign key to `core__file`; a module
+  can register an import format of the finance module, and neither format
+  of the application claims a file with the head line of the example; the
+  kernel of the tests reads `sources` from the composer.json of the
+  module; `ExtensionPoints::all()` names 16 points and is loadable in a
+  module test; `https://vereinshafen.github.io/logo.svg` is published.
+  Nothing needs a change of the application.

@@ -60,8 +60,11 @@ far, and belong to no single phase.
 
 ## Milestone 1
 
-Tests for promises of the adopted code that had none. The code already
-delivers them; each line is done when its test exists and passes.
+Two parts. Phase 01: tests for promises of the adopted code that had none;
+the code already delivered them. Phases 02 and 03: an example for each
+extension point the application lists that the module did not use yet
+(slots, settings cards, file storage, import formats, sources on other
+servers), so the module uses every one of them.
 
 ### Module (`MOD`)
 
@@ -91,13 +94,47 @@ delivers them; each line is done when its test exists and passes.
 ### Texts (`UI`)
 
 - UI-02 Every other text the module shows in the browser or sends by mail is German: the mail page, the public page, the dashboard card, the menu, the field in the member form, the messages of refused input and the mail (goal 1) [unit]
+- UI-04 Every text the examples of phases 02 and 03 show is German: the settings card, the section on the page of a member, the link on the login page, the file of a note, the messages of refused input, the texts of the import format, the name of the new right and the alternative text of the image (goal 1) [unit]
+
+### Every extension point (`MOD`)
+
+- MOD-11 The tests of the module fail when the application's list of extension points names one the module has no example for (goals 1 and 2) [unit]
+
+### Settings card (`SET`)
+
+- SET-01 The settings page of the system shows a card "Beispielmodul" in which a user with the right "Beispielmodul einstellen" saves and clears a notice text (goal 1) [unit]
+- SET-02 A user without that right does not see the card and cannot save the notice (goal 1) [unit]
+- SET-03 A notice longer than 255 characters is refused with a message and not saved (goal 1) [unit]
+
+### Slots (`SLOT`)
+
+- SLOT-01 A saved notice appears as plain text on every page where the application shows notices of modules, also on the login page for a visitor who is not logged in; without a saved notice nothing appears (goal 1) [unit]
+- SLOT-02 The login page shows a link to the public page of the module below the form (goal 1) [unit]
+- SLOT-03 With the members module switched on, the page of a member shows its remark in a section of its own, and no section while the member has none (goal 1) [unit]
+
+### Files (`FILE`)
+
+- FILE-01 A user can attach one file to a new note; the list shows the name of the file with the note, and the link downloads the file as it was uploaded (goal 1) [unit]
+- FILE-02 The download is refused to a user without the right "Beispielnotizen benutzen" (goal 1) [unit]
+- FILE-03 A file larger than 1 MB is refused with a message, and neither the note nor the file is saved (goal 1) [unit]
+
+### Import format (`IMP`)
+
+- IMP-01 The import of account statements of the finance module reads a file in the line format of the module for a bank account and shows its bookings in the preview (goal 1) [unit]
+- IMP-02 A line that cannot be read is reported in the preview with its number and a German message, and the other lines are still read (goal 1) [unit]
+- IMP-04 The module works while the finance module is switched off (goal 1) [none]
+- IMP-03 A booking that was imported before is recognised as known when a file names it again (goal 1) [unit]
+
+### Sources on other servers (`SRC`)
+
+- SRC-01 The public page of the module shows an image loaded from the homepage of the project (`https://vereinshafen.github.io`), and while the module is switched on the application allows images from that address (goal 1) [unit]
 
 ## Later
 
 What the target vision in IDEA.md will need, not built yet. No test level
 until a milestone takes it in.
 
-- MOD-08 An example for each further extension point the application offers to modules
+- MOD-08 An example for each extension point the application gains after milestone 1; the test of MOD-11 names it as soon as the application lists it
 - MOD-10 Every example added later has a test
 - UI-03 The module hands the messages of refused input (the notes page, the mail page) to the forms as translation keys with its own translation domain instead of finished German texts, so the application's check for missing German texts passes without an exception; users see the same German messages (affects UI-02, NOTE-03, MAIL-02)
 - DOC-01 README.md names every kind of example the module holds (today it leaves out the page without login, the right, the daily background task and the stylesheet)
@@ -110,6 +147,7 @@ until a milestone takes it in.
 | Base classes or a library for other modules | non-goal: the module is copied, not required |
 | Texts in other languages than German | non-goal |
 | A generator or skeleton for new modules | non-goal: a repository of its own, not created from this module |
+| An account provider (login accounts of the module) and a replaced mail delivery | possible later (IDEA.md), not in the application's list of extension points; the user decided on 2026-12-24 to leave them out for now |
 
 ## Coverage
 
@@ -129,3 +167,19 @@ until a milestone takes it in.
 | MAIL-02 | 01 | x |
 | REM-06 | 01 | x |
 | UI-02 | 01 | x |
+| SET-01 | 02 | |
+| SET-02 | 02 | |
+| SET-03 | 02 | |
+| SLOT-01 | 02 | |
+| SLOT-02 | 02 | |
+| SLOT-03 | 02 | |
+| FILE-01 | 03 | |
+| FILE-02 | 03 | |
+| FILE-03 | 03 | |
+| IMP-01 | 03 | |
+| IMP-02 | 03 | |
+| IMP-03 | 03 | |
+| SRC-01 | 03 | |
+| IMP-04 | 03 | |
+| MOD-11 | 03 | |
+| UI-04 | 03 | |

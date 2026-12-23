@@ -31,6 +31,47 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-24 Every extension point means the application's own list
+
+- Type: change
+- Phase: change
+- What: The module shows every extension point on the application's own list (`ExtensionPoints::all()`), each with a test, and gains an example when that list gains one; milestone 1 gains phases 02 and 03 for the five it did not use (slots, settings cards, file storage, import formats, sources on other servers); an account provider and a replaced mail delivery are possible later and not built. As before: working with the newest Vereinshafen is a goal, and a break is fixed promptly; the module never becomes a club feature or a library and stays German only; a generator or skeleton for new modules is a separate repository and is not created from this module.
+- Why: The user wants requirement MOD-07 of the application ("an example module uses every extension point") to be true, measured by the list the application keeps, and no example that adds a login or takes over the mail of an installation that tries the module; the other points the user answered at the adoption.
+- Cost of change: low
+- Replaces: 2026-12-23 Goals and limits of the module, answered at the adoption
+
+## 2026-12-24 The new examples are built in milestone 1, before its release
+
+- Type: change
+- Phase: change
+- What: Phases 02 and 03 belong to milestone 1, whose release waits for them.
+- Why: The user chose one release instead of two; the application waits for the examples.
+- Cost of change: low
+
+## 2026-12-24 The source on another server is an image from the project homepage
+
+- Type: change
+- Phase: change
+- What: The manifest allows images from `https://vereinshafen.github.io`, and the public page of the module shows the logo `https://vereinshafen.github.io/logo.svg` from there.
+- Why: The user chose it over a source that is only declared: the example shows the effect, only that one page loads from the address, and it is the project's own homepage.
+- Cost of change: low
+
+## 2026-12-24 Names and formats of the new examples
+
+- Type: decision
+- Phase: change
+- What: The right is `example.configure`, the setting `example.notice`, the column `example__note.file_id` (nullable, foreign key to `core__file`, `ON DELETE SET NULL`), the route `example_file` at `/example/file/{id}`, the import format `example_lines` with the head line `VEREINSHAFEN-EXAMPLE-LINES` and the fields `id;date;cents;counterparty;purpose` (ARCHITECTURE.md).
+- Why: They follow the prefixes the application demands and the patterns its developer handbook gives; the user was shown them with the plan on 2026-12-24.
+- Cost of change: high
+
+## 2026-12-24 A right of its own for the notice
+
+- Type: decision
+- Phase: change
+- What: Saving the notice needs the new right "Beispielmodul einstellen", not the right to use the notes.
+- Why: The notice stands on every page and on the login page, so someone who may only write notes should not set it.
+- Cost of change: medium
+
 ## 2026-12-24 Q1: refused-input messages become translation keys, in a later milestone
 
 - Type: change
@@ -213,14 +254,6 @@ in ARCHITECTURE.md or the plan.
 - Phase: change
 - What: `.gitattributes` excludes `/.project`, `/CLAUDE.md` and `/.claude` from the release archive, the CI workflow also runs on pushes to `wcc/milestone-*`, and the planning documents are pushed to the public repository.
 - Why: The user agreed to each: the archive keeps holding only the module, every phase is checked on both databases, and the documents may be public.
-- Cost of change: low
-
-## 2026-12-23 Goals and limits of the module, answered at the adoption
-
-- Type: decision
-- Phase: idea
-- What: Working with the newest Vereinshafen is a goal, and a break is fixed promptly; the module shows every extension point the application offers to modules, each with a test; it never becomes a club feature or a library and stays German only; a generator or skeleton for new modules is a separate repository and is not created from this module.
-- Why: The user answered these four points, which the repository could not say.
 - Cost of change: low
 
 ## 2026-12-23 The module is built and tested in the checkout of the application next door
