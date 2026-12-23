@@ -1,4 +1,4 @@
-STATUS: DONE
+STATUS: READY
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -9,11 +9,11 @@ STATUS: DONE
      what waits for the user under "Open manual checks", what was agreed
      in DECISIONS.md. -->
 
-- Milestone: 0 (adopted)
+- Milestone: 1
 - Phase: -
-- Base branch: -
+- Base branch: wcc/milestone-1
 - Last done: adopted at e635f73; the setup passed (tests, code style, static analysis, worktrees)
-- Next: milestone 1
+- Next: phase 01
 
 ## Open manual checks
 

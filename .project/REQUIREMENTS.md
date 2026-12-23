@@ -20,27 +20,12 @@ the test by file and name, or `no test`.
 
 - MOD-01 The application finds the module in its module folder and it can be switched on (goal 3) [none]; test: tests/ExamplePagesTest.php: UI_01_ModuleTextsAreGerman
 - MOD-02 The module works while the members module is switched off (goal 1) [none]; test: tests/ExamplePagesTest.php: UI_01_ModuleTextsAreGerman
-- MOD-03 The pages for notes and for sending them are refused to a user without the right "Beispielnotizen benutzen" (goal 1) [unit]; no test
-- MOD-04 The page `/example/about` opens without login and shows no data of the installation (goal 1) [unit]; no test
-- MOD-05 The menu shows "Beispielnotizen" with the sub entry "Notizen per Mail" to users with the right (goal 1) [unit]; no test
-- MOD-06 The dashboard card shows the number of notes and a link to the page, and nothing to a user without the right (goal 1) [unit]; no test
-- MOD-07 The command `vereinshafen:example:notes` lists the notes, newest first, with their creation time in German local time (goal 1) [unit]; no test
 
 - MOD-09 The module brings a stylesheet of its own, which the application loads (goal 1) [none]; no test
 
 ### Notes (`NOTE`)
 
 - NOTE-01 A user can save a note and sees it in the list afterwards (goal 1) [unit]; test: tests/ExamplePagesTest.php: UI_01_ModuleTextsAreGerman
-- NOTE-02 The list says that there are no notes yet while there is none (goal 1) [unit]; no test
-- NOTE-03 An empty note or one longer than 255 characters is refused with a message and not saved (goal 1) [unit]; no test
-- NOTE-04 The list shows the newest note first (goal 1) [unit]; no test
-- NOTE-05 The list can be searched by the text of the notes (goal 1) [unit]; no test
-- NOTE-06 The list can be sorted by text and by date (goal 1) [unit]; no test
-
-### Mail (`MAIL`)
-
-- MAIL-01 A user can send all notes, newest first, to an address they enter, with the mail template of the module (goal 1) [unit]; no test
-- MAIL-02 A blank or invalid address is refused with a message and no mail is sent (goal 1) [unit]; no test
 
 ### Member remarks (`REM`)
 
@@ -49,7 +34,6 @@ the test by file and name, or `no test`.
 - REM-03 Clearing the field removes the remark (goal 1) [unit]; test: tests/MemberRemarkTest.php: MOD_06_FieldInTheMemberForm
 - REM-04 Deleting a member removes its remark (goal 1) [unit]; test: tests/MemberRemarkTest.php: MEM_07_RemarkGoesWithTheMember
 - REM-05 Remarks of members deleted while the module was switched off are removed by the daily background task (goal 1) [unit]; test: tests/MemberRemarkTest.php: MEM_07_RemarkGoesWithTheMember
-- REM-06 A remark longer than 255 characters is refused (goal 1) [unit]; no test
 
 ### Data (`DATA`)
 
@@ -59,7 +43,6 @@ the test by file and name, or `no test`.
 ### Texts (`UI`)
 
 - UI-01 Every text the notes page shows, without and with a note, is German (goal 1) [unit]; test: tests/ExamplePagesTest.php: UI_01_ModuleTextsAreGerman
-- UI-02 Every other text the module shows in the browser or sends by mail is German: the mail page, the public page, the dashboard card, the menu, the field in the member form, the messages of refused input and the mail (goal 1) [unit]; no test
 
 ### Release (`REL`)
 
@@ -75,13 +58,47 @@ far, and belong to no single phase.
 
 - DOC-02 README.md says how to install a release and how to run the tests, the code style check and the static analysis (goal 3) [manual]; no test
 
+## Milestone 1
+
+Tests for promises of the adopted code that had none. The code already
+delivers them; each line is done when its test exists and passes.
+
+### Module (`MOD`)
+
+- MOD-03 The pages for notes and for sending them are refused to a user without the right "Beispielnotizen benutzen" (goal 1) [unit]
+- MOD-04 The page `/example/about` opens without login and shows no data of the installation (goal 1) [unit]
+- MOD-05 The menu shows "Beispielnotizen" with the sub entry "Notizen per Mail" to users with the right (goal 1) [unit]
+- MOD-06 The dashboard card shows the number of notes and a link to the page, and nothing to a user without the right (goal 1) [unit]
+- MOD-07 The command `vereinshafen:example:notes` lists the notes, newest first, with their creation time in German local time (goal 1) [unit]
+
+### Notes (`NOTE`)
+
+- NOTE-02 The list says that there are no notes yet while there is none (goal 1) [unit]
+- NOTE-03 An empty note or one longer than 255 characters is refused with a message and not saved (goal 1) [unit]
+- NOTE-04 The list shows the newest note first (goal 1) [unit]
+- NOTE-05 The list can be searched by the text of the notes (goal 1) [unit]
+- NOTE-06 The list can be sorted by text and by date (goal 1) [unit]
+
+### Mail (`MAIL`)
+
+- MAIL-01 A user can send all notes, newest first, to an address they enter, with the mail template of the module (goal 1) [unit]
+- MAIL-02 A blank or invalid address is refused with a message and no mail is sent (goal 1) [unit]
+
+### Member remarks (`REM`)
+
+- REM-06 A remark longer than 255 characters is refused (goal 1) [unit]
+
+### Texts (`UI`)
+
+- UI-02 Every other text the module shows in the browser or sends by mail is German: the mail page, the public page, the dashboard card, the menu, the field in the member form, the messages of refused input and the mail (goal 1) [unit]
+
 ## Later
 
 What the target vision in IDEA.md will need, not built yet. No test level
 until a milestone takes it in.
 
 - MOD-08 An example for each further extension point the application offers to modules
-- MOD-10 Every example of the module has a test
+- MOD-10 Every example added later has a test
 - DOC-01 README.md names every kind of example the module holds (today it leaves out the page without login, the right, the daily background task and the stylesheet)
 
 ## Out of scope
@@ -97,3 +114,17 @@ until a milestone takes it in.
 
 | Requirement | Phase | Done |
 |-------------|-------|------|
+| MOD-03 | 01 | |
+| MOD-04 | 01 | |
+| MOD-05 | 01 | |
+| MOD-06 | 01 | |
+| MOD-07 | 01 | |
+| NOTE-02 | 01 | |
+| NOTE-03 | 01 | |
+| NOTE-04 | 01 | |
+| NOTE-05 | 01 | |
+| NOTE-06 | 01 | |
+| MAIL-01 | 01 | |
+| MAIL-02 | 01 | |
+| REM-06 | 01 | |
+| UI-02 | 01 | |
