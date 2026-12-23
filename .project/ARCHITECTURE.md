@@ -128,10 +128,13 @@ reaches nothing of the application except through these interfaces.
 - Purpose: prove the module inside the application and publish it.
 - Interface: `tests/` with test cases built on `ModuleTestCase`,
   `MembersTestCase` and `SchemaContractTestCase` of the application; the
-  workflows `ci.yml` and `release.yml` as SPEC.md describes them. The test
-  methods are named after requirement IDs of the application
-  (`UI_01`, `MOD_06`, `MOD_09`, `MEM_07`), not after the IDs in
-  REQUIREMENTS.md of this project
+  shared trait `ExampleFixture` (`tests/ExampleFixture.php`) for test cases
+  on `ModuleTestCase`, which each test file loads with `require_once`
+  because the application does not autoload `Vereinshafen\Example\Tests`;
+  the workflows `ci.yml` and `release.yml` as SPEC.md describes them. The
+  tests from before the adoption are named after requirement IDs of the
+  application (`UI_01`, `MOD_06`, `MOD_09`, `MEM_07`); tests added since
+  are named after the IDs in REQUIREMENTS.md of this project
 - Depends on: all components
 
 ## Extension to the target vision
