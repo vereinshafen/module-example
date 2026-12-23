@@ -19,3 +19,6 @@ Done: adopted from the existing code
 - An example for each further extension point the application offers to
   modules
 - A test for every example added later
+- Messages of refused input are handed to the forms as translation keys
+  with the module's translation domain, the pattern the application
+  expects from modules (UI-03)

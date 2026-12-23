@@ -56,6 +56,9 @@ is built for now.
   when the application gains one, the module gains its example.
 - Every example has a test, so the module also shows how each kind of
   extension is tested.
+- The module shows the practice the application expects from modules,
+  not only what works: messages of refused input reach the forms as
+  translation keys with the module's own translation domain.
 
 ## Non-goals
 

@@ -99,6 +99,7 @@ until a milestone takes it in.
 
 - MOD-08 An example for each further extension point the application offers to modules
 - MOD-10 Every example added later has a test
+- UI-03 The module hands the messages of refused input (the notes page, the mail page) to the forms as translation keys with its own translation domain instead of finished German texts, so the application's check for missing German texts passes without an exception; users see the same German messages (affects UI-02, NOTE-03, MAIL-02)
 - DOC-01 README.md names every kind of example the module holds (today it leaves out the page without login, the right, the daily background task and the stylesheet)
 
 ## Out of scope

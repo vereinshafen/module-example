@@ -31,6 +31,14 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-24 Q1: refused-input messages become translation keys, in a later milestone
+
+- Type: change
+- Phase: change
+- What: In a later milestone the module passes the messages of refused input to the forms as translation keys with its own translation domain instead of finished German texts (UI-03, under "Later"); until then the narrow exception in the UI-02 test stays.
+- Why: The user answered Q1 with yes: it should become best practice, and the example module should show the pattern the application's check expects.
+- Cost of change: low
+
 ## 2026-12-23 A German message looked up twice counts as German
 
 - Type: decision
