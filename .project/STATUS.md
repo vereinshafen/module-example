@@ -10,10 +10,10 @@ STATUS: IN_PROGRESS
      in DECISIONS.md. -->
 
 - Milestone: 1
-- Phase: 01
+- Phase: -
 - Base branch: wcc/milestone-1
-- Last done: adopted at e635f73; the setup passed (tests, code style, static analysis, worktrees)
-- Next: phase 01
+- Last done: 01 Every requirement of milestone 1 now has an automated test named with its ID; all 36 module tests pass, and no module code changed.
+- Next: all phases of milestone 1 are built
 
 ## Open manual checks
 

@@ -114,17 +114,17 @@ until a milestone takes it in.
 
 | Requirement | Phase | Done |
 |-------------|-------|------|
-| MOD-03 | 01 | |
-| MOD-04 | 01 | |
-| MOD-05 | 01 | |
-| MOD-06 | 01 | |
-| MOD-07 | 01 | |
-| NOTE-02 | 01 | |
-| NOTE-03 | 01 | |
-| NOTE-04 | 01 | |
-| NOTE-05 | 01 | |
-| NOTE-06 | 01 | |
-| MAIL-01 | 01 | |
-| MAIL-02 | 01 | |
-| REM-06 | 01 | |
-| UI-02 | 01 | |
+| MOD-03 | 01 | x |
+| MOD-04 | 01 | x |
+| MOD-05 | 01 | x |
+| MOD-06 | 01 | x |
+| MOD-07 | 01 | x |
+| NOTE-02 | 01 | x |
+| NOTE-03 | 01 | x |
+| NOTE-04 | 01 | x |
+| NOTE-05 | 01 | x |
+| NOTE-06 | 01 | x |
+| MAIL-01 | 01 | x |
+| MAIL-02 | 01 | x |
+| REM-06 | 01 | x |
+| UI-02 | 01 | x |
