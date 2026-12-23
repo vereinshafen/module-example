@@ -5,12 +5,15 @@ namespace Vereinshafen\Example\Tests;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\DomCrawler\Field\FormField;
 use Vereinshafen\Core\Background\CronRunner;
+use Vereinshafen\Core\Tests\Support\GermanTexts;
 use Vereinshafen\Core\Tests\Support\MembersTestCase;
 use Vereinshafen\Members\Member\Member;
 use Vereinshafen\Members\Member\MemberService;
 
 final class MemberRemarkTest extends MembersTestCase
 {
+    use GermanTexts;
+
     protected static function modules(): array
     {
         return ['members', 'example'];
@@ -66,6 +69,38 @@ final class MemberRemarkTest extends MembersTestCase
         self::install(on: self::modules());
         self::assertTrue(self::service(CronRunner::class)->run(), 'Another run holds the lock.');
         self::assertSame([$jonte => 'Streicht den Steg'], self::remarks());
+    }
+
+    #[Test]
+    public function REM_06_LongRemarkRefused(): void
+    {
+        $id = self::storeMemberWithRemark('Svea', 'Hat den Schlüssel');
+        $path = sprintf('/members/%d/edit', $id);
+
+        self::assertRefusedAt('example_remark', $this->save($path, ['example_remark' => str_repeat('a', 256)]));
+        self::assertSame([$id => 'Hat den Schlüssel'], self::remarks());
+
+        $this->save($path, ['example_remark' => str_repeat('b', 255)]);
+        self::assertResponseRedirects(sprintf('/members/%d', $id));
+        self::assertSame([$id => str_repeat('b', 255)], self::remarks());
+    }
+
+    #[Test]
+    public function UI_02_MemberFormIsGerman(): void
+    {
+        $id = self::storeMemberWithRemark('Svea', 'Hat den Schlüssel');
+        $path = sprintf('/members/%d/edit', $id);
+
+        $this->client->enableProfiler();
+        $this->remarkField($path);
+        self::assertResponseStatusCodeSame(200);
+        self::assertTextsAreGerman($this->client, 'example');
+
+        $form = $this->client->request('GET', $path)->selectButton('Speichern')->form();
+        $this->client->enableProfiler();
+        $this->client->submit($form, ['example_remark' => str_repeat('a', 256)]);
+        self::assertResponseStatusCodeSame(422);
+        self::assertTextsAreGerman($this->client, 'example');
     }
 
     private function remarkField(string $path): FormField
