@@ -98,7 +98,7 @@ servers), so the module uses every one of them.
 
 ### Every extension point (`MOD`)
 
-- MOD-11 The tests of the module fail when the application collects something from modules (a tag by which it gathers their services, a delivering method of the module manifest) that the module has no example for; the test takes these from the running application, which keeps no list of them (goals 1 and 2) [unit]
+- MOD-11 The tests of the module fail when the application collects something from modules that the module has no example for: a tag by which it gathers their services, a delivering method of the module manifest, public pages, sources on other servers, style sheets, stored files; the test takes these from the running application, which keeps no list of them (goals 1 and 2) [unit]
 
 ### Settings card (`SET`)
 
