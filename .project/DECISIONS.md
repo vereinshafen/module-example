@@ -38,6 +38,7 @@ in ARCHITECTURE.md or the plan.
 - What: The test of MOD-11 takes the extension points from the running application (tags and delivering manifest methods) and is built after phase B3 of vereinshafen, which removes `ExtensionPoints`.
 - Why: The user removes the hand-kept list from the application; it had missed points the core collects.
 - Cost of change: low
+- Replaces: 2026-12-24 Every extension point means the application's own list
 
 ## 2026-12-24 Upgrade to wcc 0.46.0
 
@@ -46,15 +47,6 @@ in ARCHITECTURE.md or the plan.
 - What: project files brought from wcc 0.43.0 to 0.46.0: the project CLAUDE.md takes the rules on product code without test-only parts, on pushing only the base branch, on what a green check covers and on long failed runs
 - Why: the skills of the installed version search for these keys and rules
 - Cost of change: low
-
-## 2026-12-24 Every extension point means the application's own list
-
-- Type: change
-- Phase: change
-- What: The module shows every extension point on the application's own list (`ExtensionPoints::all()`), each with a test, and gains an example when that list gains one; milestone 1 gains phases 02 and 03 for the five it did not use (slots, settings cards, file storage, import formats, sources on other servers); an account provider and a replaced mail delivery are possible later and not built. As before: working with the newest Vereinshafen is a goal, and a break is fixed promptly; the module never becomes a club feature or a library and stays German only; a generator or skeleton for new modules is a separate repository and is not created from this module.
-- Why: The user wants requirement MOD-07 of the application ("an example module uses every extension point") to be true, measured by the list the application keeps, and no example that adds a login or takes over the mail of an installation that tries the module; the other points the user answered at the adoption.
-- Cost of change: low
-- Replaces: 2026-12-23 Goals and limits of the module, answered at the adoption
 
 ## 2026-12-24 The new examples are built in milestone 1, before its release
 
