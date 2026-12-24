@@ -235,15 +235,17 @@ handbook follows heading by heading. Where each point is shown:
   tests from before the adoption are named after requirement IDs of the
   application (`UI_01`, `MOD_06`, `MOD_09`, `MEM_07`); tests added since
   are named after the IDs in REQUIREMENTS.md of this project. The test of
-  MOD-11 holds the keys of `ExtensionPoints::all()` the module has an
-  example for and fails on a key it does not know
+  MOD-11 asks the running application what it collects from modules (the
+  enumeration its `tests/Support/` offers since its phase B3; the class
+  `ExtensionPoints` is gone) and fails for a point the module brings
+  nothing for
 - Depends on: all components
 
 ## Extension to the target vision
 
 - An example for an extension point the application gains later (MOD-08):
   the test of MOD-11 fails in the weekly CI run as soon as the application
-  lists it; then a new class that implements the
+  collects it; then a new class that implements the
   interface of the application, registered by the existing
   `config/services.yaml`, with its texts in `translations/example.de.yaml`
   and its test in `tests/`. The application does not change; in the

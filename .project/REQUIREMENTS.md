@@ -98,7 +98,7 @@ servers), so the module uses every one of them.
 
 ### Every extension point (`MOD`)
 
-- MOD-11 The tests of the module fail when the application's list of extension points names one the module has no example for (goals 1 and 2) [unit]
+- MOD-11 The tests of the module fail when the application collects something from modules (a tag by which it gathers their services, a delivering method of the module manifest) that the module has no example for; the test takes these from the running application, which keeps no list of them (goals 1 and 2) [unit]
 
 ### Settings card (`SET`)
 
@@ -134,7 +134,7 @@ servers), so the module uses every one of them.
 What the target vision in IDEA.md will need, not built yet. No test level
 until a milestone takes it in.
 
-- MOD-08 An example for each extension point the application gains after milestone 1; the test of MOD-11 names it as soon as the application lists it
+- MOD-08 An example for each extension point the application gains after milestone 1; the test of MOD-11 names it as soon as the application collects it
 - MOD-10 Every example added later has a test
 - UI-03 The module hands the messages of refused input (the notes page, the mail page) to the forms as translation keys with its own translation domain instead of finished German texts, so the application's check for missing German texts passes without an exception; users see the same German messages (affects UI-02, NOTE-03, MAIL-02)
 - DOC-01 README.md names every kind of example the module holds (today it leaves out the page without login, the right, the daily background task and the stylesheet)

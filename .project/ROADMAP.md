@@ -30,7 +30,8 @@ Done: adopted from the existing code
 - [ ] 03 Files, import format and a source on another server.
       Requirements: FILE-01, FILE-02, FILE-03, IMP-01, IMP-02, IMP-03,
       IMP-04, SRC-01, MOD-11, UI-04.
-      Depends on: 02.
+      Depends on: 02; MOD-11 after phase B3 of vereinshafen, which
+      removes `ExtensionPoints` and offers what the core collects to tests.
       Affects: DATA-01 (the table of the notes gains a column; its test
       stays as it is), README.md (names the file of a note, the import
       format and the image from the homepage).
@@ -43,8 +44,8 @@ Done: adopted from the existing code
       3. The public page of the module shows the logo from
          `https://vereinshafen.github.io/logo.svg`, and the application
          allows images from that address while the module is on.
-      4. Every extension point the application lists has an example in
-         the module, and a test fails when the list gains one without.
+      4. Everything the application collects from modules has an example
+         in the module, and a test fails when it collects more.
 
 ## Later
 
