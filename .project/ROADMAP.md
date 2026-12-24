@@ -31,7 +31,9 @@ Done: adopted from the existing code
       Requirements: FILE-01, FILE-02, FILE-03, IMP-01, IMP-02, IMP-03,
       IMP-04, SRC-01, MOD-11, UI-04.
       Depends on: 02; MOD-11 after phase B3 of vereinshafen, which
-      removes `ExtensionPoints` and offers what the core collects to tests.
+      removes `ExtensionPoints` and offers what the core collects to tests;
+      FILE-01 and FILE-02 after phase 42 of vereinshafen, whose download
+      takes the owner of the file.
       Affects: DATA-01 (the table of the notes gains a column; its test
       stays as it is), README.md (names the file of a note, the import
       format and the image from the homepage).
