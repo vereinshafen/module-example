@@ -98,7 +98,7 @@ servers), so the module uses every one of them.
 
 ### Every extension point (`MOD`)
 
-- MOD-11 The tests of the module fail when the application collects something from modules from outside that the module has no example for: a tag by which it gathers their services, a delivering method of the module manifest, public pages, sources on other servers, style sheets, stored files; the test takes these from the running application, which keeps no list of them (goals 1 and 2) [unit]
+- MOD-11 The tests of the module fail when the application collects something from modules from outside that the module has no example for: a tag by which it gathers their services, a delivering method of the module manifest, public pages, sources on other servers, style sheets, script controllers, stored files; the test takes these from the running application, which keeps no list of them (goals 1 and 2) [unit]
 
 ### Settings card (`SET`)
 
@@ -128,6 +128,10 @@ servers), so the module uses every one of them.
 ### Sources on other servers (`SRC`)
 
 - SRC-01 The public page of the module shows an image loaded from the homepage of the project (`https://vereinshafen.github.io`), and while the module is switched on the application allows images from that address (goal 1) [unit]
+
+### Script controller (`CTRL`)
+
+- CTRL-01 The form for a new note carries a script controller of the module that shows how many of the 255 characters are left, and the application delivers that script while the module is switched on (goal 1) [unit]
 
 ## Later
 
@@ -181,6 +185,7 @@ until a milestone takes it in.
 | IMP-02 | 03 | |
 | IMP-03 | 03 | |
 | SRC-01 | 03 | |
+| CTRL-01 | 03 | |
 | IMP-04 | 03 | |
 | MOD-11 | 03 | |
 | UI-04 | 03 | |

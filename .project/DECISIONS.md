@@ -31,11 +31,20 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-24 Upgrade to wcc 0.46.1
+
+- Type: approval
+- Phase: upgrade
+- What: project files brought from wcc 0.46.0 to 0.46.1: the project CLAUDE.md takes the rules that a line shown to the user stands on its own and that no more than about seven decisions are asked at once
+- Why: the skills of the installed version search for these keys and rules
+- Cost of change: low
+
+
 ## 2026-12-24 Every extension point means what the application collects from modules
 
 - Type: change
 - Phase: change
-- What: The module shows every extension point the application really collects from modules (the tags by which it gathers their services and the delivering methods of the module manifest, taken from the running application by the test of MOD-11, which is built after phase B3 of vereinshafen removes `ExtensionPoints`), each with a test, and gains an example when the application collects more; phases 02 and 03 of milestone 1 add slots, settings cards, file storage, import formats and sources on other servers. The measure also counts what the application reads or records per module (public pages, sources on other servers, style sheets, stored files by their owner). Account providers are not part of it: the application accepts them only from itself and its core modules from its phase 42 on, and the module gets no example that adds a login or takes over the mail of an installation that tries it. As before: working with the newest Vereinshafen is a goal, and a break is fixed promptly; the module never becomes a club feature or a library and stays German only; a generator or skeleton for new modules is a separate repository and is not created from this module.
+- What: The module shows every extension point the application really collects from modules (the tags by which it gathers their services and the delivering methods of the module manifest, taken from the running application by the test of MOD-11, which is built after phase B3 of vereinshafen removes `ExtensionPoints`), each with a test, and gains an example when the application collects more; phases 02 and 03 of milestone 1 add slots, settings cards, file storage, import formats and sources on other servers. The measure also counts what the application reads or records per module (public pages, sources on other servers, style sheets, script controllers, stored files by their owner); for the script controllers phase 03 adds a counter of the remaining characters to the form for a note (CTRL-01), which the tests can show only as far as the page names the controller and the application delivers its script, since the module has no browser tests. Account providers are not part of it: the application accepts them only from itself and its core modules from its phase 42 on, and the module gets no example that adds a login or takes over the mail of an installation that tries it. As before: working with the newest Vereinshafen is a goal, and a break is fixed promptly; the module never becomes a club feature or a library and stays German only; a generator or skeleton for new modules is a separate repository and is not created from this module.
 - Why: The user removes the list the application kept by hand, which had missed points the core collects, and wants MOD-07 of the application measured by what the core really collects.
 - Cost of change: low
 - Replaces: 2026-12-24 Every extension point means the application's own list

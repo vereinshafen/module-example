@@ -27,9 +27,9 @@ Done: adopted from the existing code
       3. The login page shows a link to the public page of the module.
       4. The page of a member shows the remark of that member in a section
          of its own.
-- [ ] 03 Files, import format and a source on another server.
+- [ ] 03 Files, import format, a source on another server and a script controller.
       Requirements: FILE-01, FILE-02, FILE-03, IMP-01, IMP-02, IMP-03,
-      IMP-04, SRC-01, MOD-11, UI-04.
+      IMP-04, SRC-01, CTRL-01, MOD-11, UI-04.
       Depends on: 02; MOD-11 after phase B3 of vereinshafen, which
       removes `ExtensionPoints` and offers what the core collects to tests;
       FILE-01 and FILE-02 after phase 42 of vereinshafen, whose download
