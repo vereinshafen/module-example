@@ -48,6 +48,8 @@ Done: adopted from the existing code
          allows images from that address while the module is on.
       4. Everything the application collects from modules has an example
          in the module, and a test fails when it collects more.
+      5. The form for a new note names the module's script controller
+         for the remaining characters, and the application delivers it.
 
 ## Later
 
