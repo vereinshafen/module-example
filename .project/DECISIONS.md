@@ -279,3 +279,11 @@ in ARCHITECTURE.md or the plan.
 - What: The user approved the requirements read from the existing code as milestone 0; the table schema (`example__note`, `example__remark`), the URLs `/example`, `/example/mail` and `/example/about`, the right `example.use` and the release archive are adopted as built.
 - Why: The module exists and is released; nothing is rebuilt, and the documents describe what is there.
 - Cost of change: high
+
+## 2026-12-24 Upgrade to wcc 0.46.0
+
+- Type: approval
+- Phase: upgrade
+- What: project files brought from wcc 0.43.0 to 0.46.0: the project CLAUDE.md takes the rules on product code without test-only parts, on pushing only the base branch, on what a green check covers and on long failed runs
+- Why: the skills of the installed version search for these keys and rules
+- Cost of change: low

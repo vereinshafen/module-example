@@ -1,6 +1,6 @@
 # Project rules (wcc)
 
-wcc version: 0.43.0
+wcc version: 0.46.0
 
 These rules come from the wcc plugin; `/wcc:project` brings them up to date
 when the plugin is newer.
@@ -62,7 +62,8 @@ conversation, ask when something is unclear.
   change, a missing credential or elevated rights (never fake or obtain
   them), something another project would have to provide (its repository
   and its installed copy are never changed from here), a package that cannot be installed (never try a similar name), or
-  when its checks still fail after three repair attempts. The run finishes
+  when its checks still fail after three repair attempts; a failed run of
+  more than about ten minutes is one attempt. The run finishes
   everything else first, then sets `STATUS: BLOCKED`.
 - Only the main session writes the planning documents; subagents report.
 
@@ -71,6 +72,9 @@ conversation, ask when something is unclear.
 - Stage files by name; never `git add -A` or `git add .`.
 - Never `git stash`, `git reset --hard`, `git clean`, a forced push or a
   checkout that discards changes.
+- Only the base branch of a phase is pushed, by the session that closes
+  the phase. No agent pushes: no branch or tag to try something on the
+  host either. A plan that needs that stops.
 - A subagent commits only on the branch of its own plan, in the worktree
   it was given. `wcc worktree add` and `wcc worktree remove` make and
   remove worktrees; they live in `.claude/worktrees/`. What a worktree
@@ -106,6 +110,11 @@ conversation, ask when something is unclear.
   it is implemented; across the resources only one case each, to show it
   is wired in.
   Shared helpers are used, not copied.
+- Product code holds only what the product uses: nothing that only a
+  test reads, calls or sets, and no branch that asks for the test
+  environment. A test about every one of a kind (every page, every
+  right) goes over what the product collects when it runs, never over a
+  list kept by hand.
 - End-to-end tests share the environment, expensive steps (a restart) and
   booted machines; one subtest per row of the map, named with its requirement
   ID only, so a filter can select it and still gets the shared setup.
@@ -119,6 +128,10 @@ conversation, ask when something is unclear.
   tested with short values or a test clock.
 - During development only the tests a change can break run; all end-to-end
   tests run at the end of a milestone.
+- A check counts as green only for what it ran: what it skipped, cut
+  off or refused is named, and a finding is fixed or excepted at its one
+  place with the reason, never by leaving out a kind of finding, a file
+  or a source of input.
 - Change a test only if it contradicts a requirement; never weaken one to
   pass. A plan that removes or renames something adjusts the tests listed
   under `Adjusts:`: what they use, not what they check.
