@@ -19,8 +19,8 @@ how a module is tested inside the application, and how it is released.
 
 ## Goals
 
-1. A module author finds each extension point on the application's own
-   list of extension points shown once, in working code that is small
+1. A module author finds each extension point the application collects
+   from modules from outside shown once, in working code that is small
    enough to read and to copy.
 2. The module keeps working with the current Vereinshafen: its tests run
    against the newest version of the application every week, on both
@@ -52,8 +52,9 @@ the card as a dashboard widget):
 The architecture is designed for this target vision; only the first version
 is built for now.
 
-- The module shows every extension point on the list the application
-  keeps of them; when that list gains one, the module gains its example.
+- The module shows every extension point the application collects from
+  modules from outside; when it collects a new one, the module gains its
+  example.
 - Every example has a test, so the module also shows how each kind of
   extension is tested.
 - The module shows the practice the application expects from modules,
@@ -72,10 +73,11 @@ is built for now.
 
 ## Possible later (neither goal nor ruled out)
 
-- Examples for what the application documents for modules outside its
-  list of extension points: login accounts of a module, a replaced mail
-  delivery. Left out for now, because a module people switch on to try it
-  should not add a login or take over the mail of the installation.
+- An example for what the application documents for modules without
+  collecting it: a replaced mail delivery. Left out for now, because a
+  module people switch on to try it should not take over the mail of the
+  installation. (Login accounts of a module are not possible: the
+  application accepts them only from itself and its core modules.)
 
 ## Constraints
 

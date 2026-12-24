@@ -62,7 +62,7 @@ far, and belong to no single phase.
 
 Two parts. Phase 01: tests for promises of the adopted code that had none;
 the code already delivered them. Phases 02 and 03: an example for each
-extension point the application lists that the module did not use yet
+extension point the application collects from modules that the module did not use yet
 (slots, settings cards, file storage, import formats, sources on other
 servers), so the module uses every one of them.
 
@@ -98,7 +98,7 @@ servers), so the module uses every one of them.
 
 ### Every extension point (`MOD`)
 
-- MOD-11 The tests of the module fail when the application collects something from modules that the module has no example for: a tag by which it gathers their services, a delivering method of the module manifest, public pages, sources on other servers, style sheets, stored files; the test takes these from the running application, which keeps no list of them (goals 1 and 2) [unit]
+- MOD-11 The tests of the module fail when the application collects something from modules from outside that the module has no example for: a tag by which it gathers their services, a delivering method of the module manifest, public pages, sources on other servers, style sheets, stored files; the test takes these from the running application, which keeps no list of them (goals 1 and 2) [unit]
 
 ### Settings card (`SET`)
 
@@ -147,7 +147,8 @@ until a milestone takes it in.
 | Base classes or a library for other modules | non-goal: the module is copied, not required |
 | Texts in other languages than German | non-goal |
 | A generator or skeleton for new modules | non-goal: a repository of its own, not created from this module |
-| An account provider (login accounts of the module) and a replaced mail delivery | possible later (IDEA.md), not in the application's list of extension points; the user decided on 2026-12-24 to leave them out for now |
+| A replaced mail delivery | possible later (IDEA.md), documented for modules and not collected by the application; the user decided on 2026-12-24 to leave it out for now |
+| An account provider (login accounts of the module) | ruled out: the application accepts account providers only from itself and its core modules (its SEC-17) |
 
 ## Coverage
 
