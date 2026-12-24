@@ -31,12 +31,12 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
-## 2026-12-24 MOD-11 measures against what the application collects, not against its list
+## 2026-12-24 Every extension point means what the application collects from modules
 
 - Type: change
 - Phase: change
-- What: The test of MOD-11 takes the extension points from the running application (tags and delivering manifest methods) and is built after phase B3 of vereinshafen, which removes `ExtensionPoints`.
-- Why: The user removes the hand-kept list from the application; it had missed points the core collects.
+- What: The module shows every extension point the application really collects from modules (the tags by which it gathers their services and the delivering methods of the module manifest, taken from the running application by the test of MOD-11, which is built after phase B3 of vereinshafen removes `ExtensionPoints`), each with a test, and gains an example when the application collects more; phases 02 and 03 of milestone 1 add slots, settings cards, file storage, import formats and sources on other servers. Open with the user: the application also collects account providers, for which the user wanted no example (2026-12-23: none that adds a login or takes over the mail of an installation that tries the module). As before: working with the newest Vereinshafen is a goal, and a break is fixed promptly; the module never becomes a club feature or a library and stays German only; a generator or skeleton for new modules is a separate repository and is not created from this module.
+- Why: The user removes the list the application kept by hand, which had missed points the core collects, and wants MOD-07 of the application measured by what the core really collects.
 - Cost of change: low
 - Replaces: 2026-12-24 Every extension point means the application's own list
 
