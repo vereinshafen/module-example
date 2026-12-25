@@ -31,6 +31,14 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-25 Upgrade to wcc 0.47.0
+
+- Type: approval
+- Phase: upgrade
+- What: project files brought from wcc 0.46.1 to 0.47.0: only the version line; the release hands out the source as it is, so there is no delivery build.
+- Why: the skills of the installed version search for these keys and rules
+- Cost of change: low
+
 ## 2026-12-24 Upgrade to wcc 0.46.1
 
 - Type: approval
