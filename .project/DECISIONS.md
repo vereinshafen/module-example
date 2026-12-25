@@ -6,6 +6,14 @@ here, as long as it holds. Newest entries first.
 Format:
 
 ```
+## 2026-12-25 Upgrade to wcc 0.48.0
+
+- Type: approval
+- Phase: upgrade
+- What: project files brought from wcc 0.47.1 to 0.48.0: only the version line; a checkout of the module makes nothing outside its folder, so it needs no "Checkout cleanup"
+- Why: the skills of the installed version search for these keys and rules
+- Cost of change: low
+
 ## <date> <short title>
 
 - Type: decision | assumption | change | approval
