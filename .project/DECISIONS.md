@@ -6,6 +6,14 @@ here, as long as it holds. Newest entries first.
 Format:
 
 ```
+## 2026-12-26 Upgrade to wcc 0.53.1
+
+- Type: approval
+- Phase: upgrade
+- What: project files brought from wcc 0.53.0 to 0.53.1: only the version line; rules and documents already match the templates
+- Why: the skills of the installed version search for these keys and rules
+- Cost of change: low
+
 ## 2026-12-25 Upgrade to wcc 0.53.0
 
 - Type: approval
