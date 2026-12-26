@@ -3,11 +3,15 @@
 namespace Vereinshafen\Example\Tests;
 
 use PHPUnit\Framework\Attributes\Test;
+use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\DomCrawler\Field\FormField;
+use Twig\Environment;
 use Vereinshafen\Core\Background\CronRunner;
+use Vereinshafen\Core\Slot\SlotTwigExtension;
 use Vereinshafen\Core\Tests\Support\GermanTexts;
 use Vereinshafen\Core\Tests\Support\MembersTestCase;
 use Vereinshafen\Members\Member\Member;
+use Vereinshafen\Members\Member\MemberDirectory;
 use Vereinshafen\Members\Member\MemberService;
 
 final class MemberRemarkTest extends MembersTestCase
@@ -103,6 +107,34 @@ final class MemberRemarkTest extends MembersTestCase
         self::assertTextsAreGerman($this->client, 'example');
     }
 
+    #[Test]
+    public function SLOT_03_RemarkSection(): void
+    {
+        $id = self::storeMemberWithRemark('Svea', '<i>Hat den Schlüssel</i>');
+
+        $page = $this->client->request('GET', sprintf('/members/%d', $id));
+
+        self::assertResponseStatusCodeSame(200);
+        $section = self::remarkSections($page);
+        self::assertCount(1, $section, 'The page of the member has not exactly one section "Bemerkung".');
+        self::assertStringContainsString('<i>Hat den Schlüssel</i>', $section->text(), 'The remark does not stand in the section as plain text.');
+        self::assertCount(0, $section->filter('i'), 'The remark is shown as HTML.');
+    }
+
+    #[Test]
+    public function SLOT_03_NoSectionWithoutRemark(): void
+    {
+        $id = (int) self::storeMember(self::input('Piet', 'Ankerberg'))->getId();
+
+        $page = $this->client->request('GET', sprintf('/members/%d', $id));
+
+        self::assertResponseStatusCodeSame(200);
+        self::assertCount(0, self::remarkSections($page));
+        $twig = self::service(Environment::class);
+        $member = self::service(MemberDirectory::class)->get($id);
+        self::assertSame('', $twig->getExtension(SlotTwigExtension::class)->slot('members.member.detail', ['member' => $member]));
+    }
+
     private function remarkField(string $path): FormField
     {
         $form = $this->client->request('GET', $path)->selectButton('Speichern')->form();
@@ -124,6 +156,12 @@ final class MemberRemarkTest extends MembersTestCase
     private static function deleteMember(int $id): void
     {
         self::service(MemberService::class)->delete(self::stored(Member::class, ['id' => $id]));
+    }
+
+    /** The cards of the page titled "Bemerkung". */
+    private static function remarkSections(Crawler $page): Crawler
+    {
+        return $page->filter('.card')->reduce(static fn(Crawler $card): bool => $card->filter('.card-title')->count() > 0 && trim($card->filter('.card-title')->first()->text()) === 'Bemerkung');
     }
 
     /** @return array<int, string> every remark in the database, by member id */

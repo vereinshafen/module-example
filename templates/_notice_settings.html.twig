@@ -1,0 +1,8 @@
+<h2 class="h5">{{ 'settings.title'|trans({}, 'example') }}</h2>
+<div class="mb-3">
+    <label class="form-label" for="example_notice">{{ 'settings.notice'|trans({}, 'example') }}</label>
+    <input type="text" class="form-control{{ invalid ? ' is-invalid' }}" id="example_notice" name="example_notice" value="{{ notice }}">
+    {% if invalid %}<div class="invalid-feedback">{{ 'notice.long'|trans({}, 'example') }}</div>{% endif %}
+    <div class="form-text">{{ 'settings.help'|trans({}, 'example') }}</div>
+</div>
+<button type="submit" class="btn btn-primary" data-turbo="false">{{ 'settings.save'|trans({}, 'example') }}</button>

@@ -132,12 +132,13 @@ handbook follows heading by heading. Where each point is shown:
     the notice)
   - `NoticeSettings implements SettingsContributorInterface`, key
     `example.notice`, right `example.configure`: the card "Beispielmodul"
-    on `/system/settings` with one text field; `handle()` answers false for a post without the card's own marker
-    field, checks the CSRF token, saves a valid text and returns true. For
+    on `/system/settings` with one text field; the core wraps the card in
+    its own form, checks the CSRF token and the right and calls `handle()`
+    only for this card. `handle()` saves a valid text and returns true; for
     a longer text it returns false and keeps the message and the entered
-    text for `render()` in the same request. The form carries
-    `data-turbo="false"`, because the settings page answers a refused card
-    with status 200, which Turbo does not show
+    text for `render()` in the same request. The card's submit button
+    carries `data-turbo="false"`, because the settings page answers a
+    refused card with status 200, which Turbo does not show
   - `ExampleSlots implements SlotContributorInterface` for `core.notice`
     (the saved notice, escaped, also for a visitor who is not logged in
     and on the public page of the module; an empty string without one;
