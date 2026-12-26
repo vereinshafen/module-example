@@ -135,6 +135,19 @@ final class MemberRemarkTest extends MembersTestCase
         self::assertSame('', $twig->getExtension(SlotTwigExtension::class)->slot('members.member.detail', ['member' => $member]));
     }
 
+    #[Test]
+    public function UI_04_RemarkSectionIsGerman(): void
+    {
+        $id = self::storeMemberWithRemark('Svea', 'Hat den Schlüssel');
+
+        $this->client->enableProfiler();
+        $page = $this->client->request('GET', sprintf('/members/%d', $id));
+
+        self::assertResponseStatusCodeSame(200);
+        self::assertCount(1, self::remarkSections($page), 'The page of the member has not exactly one section "Bemerkung".');
+        self::assertTextsAreGerman($this->client, 'example');
+    }
+
     private function remarkField(string $path): FormField
     {
         $form = $this->client->request('GET', $path)->selectButton('Speichern')->form();

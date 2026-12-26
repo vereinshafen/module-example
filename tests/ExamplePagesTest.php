@@ -2,10 +2,12 @@
 
 namespace Vereinshafen\Example\Tests;
 
+use Closure;
 use DAMA\DoctrineTestBundle\PHPUnit\SkipDatabaseRollback;
 use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Vereinshafen\Core\Schema\MigrationRunner;
 use Vereinshafen\Core\Tests\Support\AdminFixture;
 use Vereinshafen\Core\Tests\Support\GermanTexts;
@@ -95,5 +97,72 @@ final class ExamplePagesTest extends ModuleTestCase
         self::assertCount(1, $outbox);
         self::assertSame('Notizen: 1', $outbox[0]['subject']);
         self::assertStringStartsWith('Hier sind die Beispielnotizen (1):', $outbox[0]['body']);
+    }
+
+    /** @return iterable<string, array{Closure(KernelBrowser): void}> opens the page with the profiler on and checks the named text */
+    public static function newExamples(): iterable
+    {
+        yield 'settings card' => [static function (KernelBrowser $client): void {
+            $client->enableProfiler();
+            $page = $client->request('GET', '/system/settings');
+            self::assertResponseStatusCodeSame(200);
+            self::assertStringContainsString('Beispielmodul', $page->text());
+        }];
+        yield 'login page with the link' => [static function (KernelBrowser $client): void {
+            $client->restart();
+            $client->enableProfiler();
+            $page = $client->request('GET', '/login');
+            self::assertResponseStatusCodeSame(200);
+            self::assertStringContainsString('Über das Beispielmodul', $page->text());
+        }];
+        yield 'notes with a file' => [static function (KernelBrowser $client): void {
+            self::postNote($client, 'Protokoll', self::upload('Protokoll März.pdf', "\x00\xffProtokoll"));
+            self::assertResponseRedirects('/example');
+            $client->enableProfiler();
+            $page = $client->followRedirect();
+            self::assertResponseStatusCodeSame(200);
+            self::assertCount(1, $page->filter('a[href^="/example/file/"]'));
+            self::assertStringContainsString('Datei', $page->filter('table, [data-list-row]')->text());
+        }];
+        yield 'notes after a refused file of 1 MB and one byte' => [static function (KernelBrowser $client): void {
+            $page = $client->request('GET', '/example');
+            self::assertResponseStatusCodeSame(200);
+            $form = $page->filter('[name="file"]')->closest('form');
+            self::assertNotNull($form, '/example has no form with the upload "file".');
+            $form = $form->form();
+            $text = $page->filter('[name="text"], [name$="[text]"]')->attr('name');
+            self::assertNotNull($text);
+            $form[$text] = 'Protokoll';
+            $form['file'] = self::upload('gross.pdf', str_repeat('a', 1_048_577))->getPathname();
+            // postNote() sends the form after its own GET, which uses up the profiler of the next request.
+            $client->enableProfiler();
+            $page = $client->submit($form);
+            self::assertResponseStatusCodeSame(422);
+            self::assertStringContainsString('Die Datei darf höchstens 1 MB groß sein.', $page->text());
+        }];
+        yield 'new role with the right' => [static function (KernelBrowser $client): void {
+            $client->enableProfiler();
+            $page = $client->request('GET', '/system/roles/new');
+            self::assertResponseStatusCodeSame(200);
+            self::assertStringContainsString('Beispielmodul einstellen', $page->text());
+        }];
+        yield 'public page with the logo' => [static function (KernelBrowser $client): void {
+            $client->enableProfiler();
+            $page = $client->request('GET', '/example/about');
+            self::assertResponseStatusCodeSame(200);
+            self::assertCount(1, $page->filter('img[alt="Logo von Vereinshafen"]'));
+        }];
+    }
+
+    /** @param Closure(KernelBrowser): void $open */
+    #[Test]
+    #[DataProvider('newExamples')]
+    public function UI_04_NewExamplesAreGerman(Closure $open): void
+    {
+        $client = self::startExample();
+
+        $open($client);
+
+        self::assertPageIsGerman($client);
     }
 }
