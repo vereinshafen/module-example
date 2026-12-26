@@ -28,6 +28,7 @@ final class NoteType extends AbstractType
         $builder->add('text', TextType::class, [
             'label' => 'note.text',
             'required' => false,
+            'attr' => ['data-example--counter-target' => 'field', 'data-action' => 'input->example--counter#update'],
             'constraints' => [new NotBlank(message: $this->translator->trans('note.blank', [], 'example')), new Length(max: 255, maxMessage: $this->translator->trans('note.long', [], 'example'))],
         ]);
         $tooLarge = $this->translator->trans('note.file_too_large', [], 'example');
