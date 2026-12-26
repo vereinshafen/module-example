@@ -44,7 +44,7 @@ final class ExampleModule implements ModuleInterface
 
     public function optional(): array
     {
-        return ['members'];
+        return ['members', 'finance'];
     }
 
     public function rights(): array
