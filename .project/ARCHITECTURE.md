@@ -162,8 +162,8 @@ controllers) and stored files. Where each is shown:
   only while the finance module runs, like the member remarks. Doctrine
   loads every file below `src/` to look for entities, also while finance
   is off, so the interface of the finance module must be loadable then;
-  it is, because finance is a core module whose classes are always loadable and its
-  classes are always loadable in PHPUnit.
+  it is, because finance is a core module whose classes are always loadable, also in
+  PHPUnit.
 - Interface:
   - `Finance\LinesFormat implements FileFormatInterface`, key
     `example_lines`, for bank accounts only
