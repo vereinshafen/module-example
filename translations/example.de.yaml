@@ -24,3 +24,10 @@ mail.invalid: Das ist keine gültige E-Mail-Adresse.
 about.title: Beispielmodul
 about.text: Das Beispielmodul zeigt, wie ein Modul von Vereinshafen aufgebaut ist. Diese Seite ist ohne Anmeldung sichtbar und zeigt keine Daten.
 remark.label: Bemerkung
+right.configure: Beispielmodul einstellen
+settings.title: Beispielmodul
+settings.notice: Hinweis
+settings.help: Der Hinweis steht über jeder Seite und auf der Anmeldeseite. Ein leeres Feld entfernt ihn.
+settings.save: Speichern
+notice.long: Der Hinweis darf höchstens 255 Zeichen lang sein.
+login.about: Über das Beispielmodul

@@ -10,6 +10,7 @@ use Vereinshafen\Core\Module\ModuleInterface;
 final class ExampleModule implements ModuleInterface
 {
     public const string USE = 'example.use';
+    public const string CONFIGURE = 'example.configure';
 
     public function id(): string
     {
@@ -48,7 +49,7 @@ final class ExampleModule implements ModuleInterface
 
     public function rights(): array
     {
-        return [new Right(self::USE, 'right.use', false)];
+        return [new Right(self::USE, 'right.use', false), new Right(self::CONFIGURE, 'right.configure', false)];
     }
 
     public function mailTemplates(): array
