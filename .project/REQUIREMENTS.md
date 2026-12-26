@@ -172,12 +172,12 @@ until a milestone takes it in.
 | MAIL-02 | 01 | x |
 | REM-06 | 01 | x |
 | UI-02 | 01 | x |
-| SET-01 | 02 | |
-| SET-02 | 02 | |
-| SET-03 | 02 | |
-| SLOT-01 | 02 | |
-| SLOT-02 | 02 | |
-| SLOT-03 | 02 | |
+| SET-01 | 02 | x |
+| SET-02 | 02 | x |
+| SET-03 | 02 | x |
+| SLOT-01 | 02 | x |
+| SLOT-02 | 02 | x |
+| SLOT-03 | 02 | x |
 | FILE-01 | 03 | |
 | FILE-02 | 03 | |
 | FILE-03 | 03 | |

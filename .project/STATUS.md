@@ -12,8 +12,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: 01 Every requirement of milestone 1 now has an automated test named with its ID; all 36 module tests pass, and no module code changed.
-- Next: phase 02 (settings card and slots), then 03; the release of milestone 1 follows them
+- Last done: 02 A user with the right "Beispielmodul einstellen" saves and clears a notice on the card "Beispielmodul" of the system settings; the notice stands above the pages and on the login page, the login page links to the public page of the module, and the page of a member shows its remark in a section of its own.
+- Next: 03 Files, import format, a source on another server and a script controller
 
 ## Open manual checks
 
