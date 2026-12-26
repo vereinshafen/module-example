@@ -191,6 +191,6 @@ until a milestone takes it in.
 | SRC-01 | 03 | x |
 | CTRL-01 | 03 | x |
 | IMP-04 | 03 | x |
-| KIND-01 | 04 | |
+| KIND-01 | 04 | x |
 | MOD-11 | 03 | x |
 | UI-04 | 03 | x |

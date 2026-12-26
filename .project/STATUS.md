@@ -1,4 +1,4 @@
-STATUS: IN_PROGRESS
+STATUS: MANUAL_CHECK
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -12,7 +12,7 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: 03 A note can carry a file of up to 1 MB that users with the right download unchanged; the finance import reads the module's line format with numbered German messages for broken lines; the public page shows the logo from the project homepage, which the application allows while the module is on; the note form counts the remaining characters; and a test fails when the application collects something from modules that the module has no example for.
+- Last done: 04 With the finance module on, an account of the kind "Beispielkonto" can be created with its own identifier field and is listed with that kind; the module's line format imports into such an account and into a bank account, and a cash box refuses it.
 - Next: all phases of milestone 1 are built
 
 ## Open manual checks
