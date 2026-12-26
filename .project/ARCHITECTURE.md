@@ -167,7 +167,7 @@ controllers) and stored files. Where each is shown:
   PHPUnit.
 - Interface:
   - `Finance\LinesFormat implements FileFormatInterface`, key
-    `example_lines`, for bank accounts only
+    `example_lines`, for bank accounts and the module's own kind `example`
   - The format: a text file in UTF-8 whose first line is
     `VEREINSHAFEN-EXAMPLE-LINES`; every further line that is not empty is
     one booking, `<id>;<YYYY-MM-DD>;<cents with sign>;<counterparty>;<purpose>`.
