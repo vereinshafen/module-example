@@ -71,6 +71,15 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-26 An account kind as a further example, on the application's changed import interface
+
+- Type: change
+- Phase: change
+- What: Phase 04 adds the account kind "Beispielkonto" (KIND-01) and moves the line format to `fits(string $kind)`, after phase 50 of the application.
+- Why: The user moves PayPal out of the application's core into a module; for that the application takes account kinds from modules, which this module has to show like every extension point (MOD-08), and its import format has to follow the changed interface.
+- Cost of change: low
+
+
 ## 2026-12-25 Upgrade to wcc 0.47.1
 
 - Type: approval

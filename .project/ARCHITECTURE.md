@@ -26,6 +26,7 @@ controllers) and stored files. Where each is shown:
 | `ScheduledTaskInterface` (and the member form extension) | Member remarks |
 | `SettingsContributorInterface`, `SlotContributorInterface` | Notice (and the section in Member remarks) |
 | `Finance\Import\FileFormatInterface` (tag `finance.file_format`) | Statement format |
+| `Finance\Account\AccountKindInterface` (tag `finance.account_kind`), from phase 04 | Account kind |
 
 ## Components
 
@@ -183,8 +184,22 @@ controllers) and stored files. Where each is shown:
     suggests only `.xml`, `.zip` and `.csv`, so an example file is named
     `.csv`
 - Depends on: finance module (`FileFormatInterface`, `ParsedStatement`,
-  `IncomingBooking`, `UnreadableEntry`, `UnreadableFileException`,
-  `AccountKind`)
+  `IncomingBooking`, `UnreadableEntry`, `UnreadableFileException`); from
+  phase 04 `fits(string $kind)` answers true for the key `bank` of the
+  application and for the key of the module's own kind
+
+### Account kind (from phase 04)
+
+- Purpose: the example of an account kind a module adds to the finances.
+- Interface: `Finance\ExampleAccountKind implements
+  Vereinshafen\Finance\Account\AccountKindInterface` (tag
+  `finance.account_kind`, the application's phase 50), in `src/Finance/`
+  and so loaded only while the finance module is on: `key()`
+  `example` (constant `ExampleAccountKind::KEY`), `label()` "Beispielkonto",
+  `translationDomain()` `example`, `identifierLabel()` and
+  `identifierHelp()` with texts of the module, `checkIdentifier()` accepts
+  every identifier, `importsFiles()` true
+- Depends on: finance module (`AccountKindInterface`)
 
 ### Command
 

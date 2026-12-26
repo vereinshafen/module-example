@@ -125,6 +125,10 @@ servers), so the module uses every one of them.
 - IMP-04 The module works while the finance module is switched off (goal 1) [none]
 - IMP-03 A booking that was imported before is recognised as known when a file names it again (goal 1) [unit]
 
+### Account kind (`KIND`)
+
+- KIND-01 While the finance module is switched on, the account form offers the account kind "Beispielkonto" of the module with its own name for the identifier field; an account of this kind is created and listed with that name, and it takes the line format of the module like a bank account does (goal 1) [unit]
+
 ### Sources on other servers (`SRC`)
 
 - SRC-01 The public page of the module shows an image loaded from the homepage of the project (`https://vereinshafen.github.io`), and while the module is switched on the application allows images from that address (goal 1) [unit]
@@ -187,5 +191,6 @@ until a milestone takes it in.
 | SRC-01 | 03 | x |
 | CTRL-01 | 03 | x |
 | IMP-04 | 03 | x |
+| KIND-01 | 04 | |
 | MOD-11 | 03 | x |
 | UI-04 | 03 | x |
