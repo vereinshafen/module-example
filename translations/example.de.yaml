@@ -42,3 +42,6 @@ lines.id: Die Kennung fehlt oder ist länger als 100 Zeichen.
 lines.date: Das Datum ist kein gültiger Tag der Form JJJJ-MM-TT.
 lines.amount: Der Betrag ist keine ganze Zahl von Cent.
 lines.encoding: Die Datei ist nicht in UTF-8 geschrieben.
+kind.label: Beispielkonto
+kind.identifier: Kennung des Beispielkontos
+kind.identifier_help: Eine frei gewählte Kennung; das Beispielkonto nimmt jede an.
