@@ -31,3 +31,14 @@ settings.help: Der Hinweis steht über jeder Seite und auf der Anmeldeseite. Ein
 settings.save: Speichern
 notice.long: Der Hinweis darf höchstens 255 Zeichen lang sein.
 login.about: Über das Beispielmodul
+note.file: Datei
+note.file_too_large: Die Datei darf höchstens 1 MB groß sein.
+note.file_failed: Die Datei konnte nicht hochgeladen werden.
+note.left: 'Noch %count% von 255 Zeichen.'
+about.logo: Logo von Vereinshafen
+lines.label: Zeilenformat des Beispielmoduls
+lines.fields: Die Zeile hat nicht genau fünf durch Semikolon getrennte Felder.
+lines.id: Die Kennung fehlt oder ist länger als 100 Zeichen.
+lines.date: Das Datum ist kein gültiger Tag der Form JJJJ-MM-TT.
+lines.amount: Der Betrag ist keine ganze Zahl von Cent.
+lines.encoding: Die Datei ist nicht in UTF-8 geschrieben.
