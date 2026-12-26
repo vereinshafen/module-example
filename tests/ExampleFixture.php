@@ -6,6 +6,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\DomCrawler\Crawler;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpKernel\Profiler\Profile;
 use Symfony\Component\Translation\DataCollector\TranslationDataCollector;
 use Symfony\Component\Translation\DataCollectorTranslator;
@@ -128,6 +129,42 @@ trait ExampleFixture
         }
 
         return $client->submit($form->form(), [$name => $value]);
+    }
+
+    /** A file as the browser uploads it, written under the data directory of the test. */
+    protected static function upload(string $name, string $content): UploadedFile
+    {
+        $path = self::dataDir() . '/upload-' . bin2hex(random_bytes(6));
+        file_put_contents($path, $content);
+
+        return new UploadedFile($path, $name, 'application/octet-stream', test: true);
+    }
+
+    /**
+     * Opens /example and sends its note form with $text and, if given, $file as the upload "file";
+     * $server are server parameters of the request. Redirects are not followed.
+     *
+     * @param array<string, string> $server
+     */
+    protected static function postNote(KernelBrowser $client, string $text, ?UploadedFile $file, array $server = []): Crawler
+    {
+        $page = $client->request('GET', '/example');
+        self::assertResponseStatusCodeSame(200);
+        $input = $page->filter('[name="text"], [name$="[text]"]');
+        $name = $input->attr('name');
+        self::assertNotNull($name, '/example has no field "text".');
+        $form = $input->closest('form');
+        self::assertNotNull($form, '/example has no form with the field "text".');
+        $form = $form->form();
+        $form[$name] = $text;
+
+        return $client->request($form->getMethod(), $form->getUri(), $form->getPhpValues(), $file ? ['file' => $file] : [], $server);
+    }
+
+    /** The number of rows of core__file with the owner "example". */
+    protected static function fileRows(): int
+    {
+        return (int) self::connection()->fetchOne("SELECT COUNT(*) FROM core__file WHERE owner = 'example'");
     }
 
     /**

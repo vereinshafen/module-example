@@ -1,9 +1,12 @@
 {% extends 'layout.html.twig' %}
 {% block title %}{{ 'title'|trans({}, 'example') }}{% endblock %}
 {% block content %}
-{{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+{{ form_start(form, {attr: {novalidate: 'novalidate', 'data-controller': 'example--counter', 'data-example--counter-max-value': 255, 'data-example--counter-text-value': 'note.left'|trans({}, 'example')}}) }}
+    {% for error in form.vars.errors %}<twig:Core:Alert type="danger">{{ error.message }}</twig:Core:Alert>{% endfor %}
     <twig:Core:Card>
         <twig:Core:FormRow :field="form.text" />
+        <div class="form-hint" data-example--counter-target="output"></div>
+        <twig:Core:FormRow :field="form.file" />
         {{ form_rest(form) }}
         <twig:block name="footer">
             <twig:Core:Button type="submit">{{ 'note.save'|trans({}, 'example') }}</twig:Core:Button>

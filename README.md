@@ -9,7 +9,7 @@
 
 # Beispielmodul für Vereinshafen
 
-Dieses Modul zeigt, wie ein Modul für [Vereinshafen](https://github.com/vereinshafen/vereinshafen) aufgebaut ist: eine Seite mit Notizen, eine Karte auf der Startseite, ein Menüeintrag, ein Befehl, eine E-Mail-Vorlage, eine Erweiterung des Mitgliederformulars, eine Einstellungskarte mit Hinweis, Einschübe in Seiten der Anwendung und eigene Tabellen mit Migrationen. Kopiere es als Ausgangspunkt für ein eigenes Modul.
+Dieses Modul zeigt, wie ein Modul für [Vereinshafen](https://github.com/vereinshafen/vereinshafen) aufgebaut ist: eine Seite mit Notizen, eine Karte auf der Startseite, ein Menüeintrag, ein Befehl, eine E-Mail-Vorlage, eine Erweiterung des Mitgliederformulars, eine Einstellungskarte mit Hinweis, Einschübe in Seiten der Anwendung und eine Datei an einer Notiz, ein Importformat für das Finanzmodul, ein Bild von einem anderen Server, ein Skript für das Notizformular und eigene Tabellen mit Migrationen. Kopiere es als Ausgangspunkt für ein eigenes Modul.
 
 ![Die Seite des Beispielmoduls in Vereinshafen](.github/branding/example.png)
 
@@ -19,8 +19,20 @@ Dieses Modul zeigt, wie ein Modul für [Vereinshafen](https://github.com/vereins
 - **Hinweis:** Der gespeicherte Hinweis steht als einfacher Text über den Seiten der Anwendung und auf der Anmeldeseite. Ohne Hinweis erscheint nichts.
 - **Link auf der Anmeldeseite:** Unter dem Formular steht ein Link „Über das Beispielmodul“ auf die öffentliche Seite des Moduls.
 - **Bemerkung beim Mitglied:** Ist das Modul „members“ eingeschaltet und hat ein Mitglied eine Bemerkung, zeigt dessen Seite sie in einem eigenen Abschnitt „Bemerkung“. Ohne Bemerkung gibt es keinen Abschnitt.
+- **Datei an einer Notiz:** Wer das Recht „Beispielnotizen benutzen“ hat, kann einer neuen Notiz eine Datei bis 1 MB anhängen. Die Liste zeigt den Dateinamen als Link; er lädt die Datei unverändert herunter. Ohne das Recht wird der Download verweigert. Eine größere Datei wird mit einer Meldung abgelehnt, weder Notiz noch Datei werden gespeichert.
+- **Zeichenzähler:** Das Formular für eine neue Notiz zeigt, wie viele der 255 Zeichen noch frei sind. Das Skript ist `assets/controllers/example/counter_controller.js`; die Anwendung liefert es, solange das Modul eingeschaltet ist.
+- **Bild von der Projektseite:** Die öffentliche Seite des Moduls zeigt das Logo von `https://vereinshafen.github.io/logo.svg`. Die Quelle steht unter `extra.vereinshafen.sources.image` in der `composer.json`; die Anwendung erlaubt Bilder von dort, solange das Modul eingeschaltet ist.
+- **Importformat für das Finanzmodul:** Beim Import von Kontoauszügen eines Bankkontos erkennt das Finanzmodul Dateien im „Zeilenformat des Beispielmoduls“ und zeigt ihre Buchungen in der Vorschau. Die erste Zeile lautet `VEREINSHAFEN-EXAMPLE-LINES`, jede weitere `Kennung;JJJJ-MM-TT;Cent;Gegenpartei;Verwendungszweck`. Eine unlesbare Zeile wird mit ihrer Nummer und einer deutschen Meldung gemeldet, die übrigen Zeilen werden gelesen. Eine Buchung mit bekannter Kennung gilt als bereits importiert. Ist das Finanzmodul aus, arbeitet das Modul weiter; `config/finance.yaml` wird dann nicht geladen.
 
-Im Code liegen die Karte in `src/NoticeSettings.php` (ein `SettingsContributorInterface`), Hinweis und Link in `src/ExampleSlots.php` (Slots `core.notice` und `core.login`) und der Abschnitt in `src/Member/RemarkSlot.php` (Slot `members.member.detail`).
+Beispiel einer Datei:
+
+```
+VEREINSHAFEN-EXAMPLE-LINES
+b-1;2026-03-01;-2500;Gärtnerei Müller;Blumen
+b-2;2026-03-02;12000;Anna Beispiel;Spende
+```
+
+Im Code liegen die Karte in `src/NoticeSettings.php` (ein `SettingsContributorInterface`), Hinweis und Link in `src/ExampleSlots.php` (Slots `core.notice` und `core.login`) und der Abschnitt in `src/Member/RemarkSlot.php` (Slot `members.member.detail`). Das Importformat liegt in `src/Finance/LinesFormat.php`, die Notiz mit Datei in `src/Note.php`, `src/NoteType.php` und `src/NoteController.php`.
 
 ## Ein Release installieren
 

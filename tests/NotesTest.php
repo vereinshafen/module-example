@@ -143,6 +143,36 @@ final class NotesTest extends ModuleTestCase
         self::assertSame($expected, self::listed($page, ['Anker', 'Boje', 'Cockpit']));
     }
 
+    #[Test]
+    public function CTRL_01_CounterControllerDelivered(): void
+    {
+        $client = self::startExample();
+        $script = __DIR__ . '/../assets/controllers/example/counter_controller.js';
+        $key = '/assets/example/controllers/example/counter_controller.js';
+
+        $page = $client->request('GET', '/example');
+
+        self::assertResponseStatusCodeSame(200);
+        $form = $page->filter('form[data-controller="example--counter"]');
+        self::assertCount(1, $form, 'No form carries the controller example--counter.');
+        self::assertSame('255', $form->attr('data-example--counter-max-value'));
+        $field = $form->filter('[data-example--counter-target="field"]');
+        self::assertCount(1, $field, 'The form has not exactly one field target.');
+        self::assertMatchesRegularExpression('/^(text|.*\[text\])$/', (string) $field->attr('name'));
+
+        $map = json_decode($page->filter('script[type="importmap"]')->text(), true, flags: JSON_THROW_ON_ERROR);
+        self::assertIsArray($map);
+        self::assertIsArray($map['imports'] ?? null);
+        self::assertArrayHasKey($key, $map['imports'], 'The import map does not name the controller.');
+        $url = $map['imports'][$key];
+        self::assertIsString($url);
+
+        $client->request('GET', $url);
+        self::assertResponseStatusCodeSame(200);
+        self::assertFileExists($script);
+        self::assertSame(file_get_contents($script), $client->getInternalResponse()->getContent());
+    }
+
     private static function formWith(Crawler $page, string $field): Form
     {
         self::assertResponseStatusCodeSame(200);

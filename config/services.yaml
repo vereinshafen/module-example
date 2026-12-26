@@ -8,3 +8,4 @@ services:
         exclude:
             - '../src/{ExampleBundle,ExampleModule,Note,Remark}.php'
             - '../src/Member/'
+            - '../src/Finance/'

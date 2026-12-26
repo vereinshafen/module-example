@@ -77,6 +77,22 @@ final class NavigationTest extends ModuleTestCase
         self::assertCount(0, self::dashboard($client, $without)->filter('[data-widget="example.notes"]'));
     }
 
+    #[Test]
+    public function SRC_01_LogoFromHomepage(): void
+    {
+        $client = self::startExample();
+
+        // A visitor without login: no session cookie.
+        $client->restart();
+        $page = $client->request('GET', '/example/about');
+
+        self::assertResponseStatusCodeSame(200);
+        $logo = $page->filter('img[src="https://vereinshafen.github.io/logo.svg"]');
+        self::assertCount(1, $logo, 'The page shows no logo from the homepage.');
+        self::assertSame('Logo von Vereinshafen', $logo->attr('alt'));
+        self::assertContains('https://vereinshafen.github.io', self::policy($client)['img-src'] ?? []);
+    }
+
     private static function dashboard(KernelBrowser $client, TestPrincipal $user): Crawler
     {
         return self::page($client, $user, '/');
@@ -92,6 +108,21 @@ final class NavigationTest extends ModuleTestCase
         self::assertInstanceOf(Crawler::class, $page);
 
         return $page;
+    }
+
+    /** @return array<string, list<string>> the sources of each directive of the Content-Security-Policy, by the lower-cased directive name */
+    private static function policy(KernelBrowser $client): array
+    {
+        $policy = [];
+        foreach (explode(';', (string) $client->getResponse()->headers->get('Content-Security-Policy')) as $directive) {
+            $parts = preg_split('/\s+/', trim($directive), -1, PREG_SPLIT_NO_EMPTY);
+            if ($parts === false || $parts === []) {
+                continue;
+            }
+            $policy[strtolower(array_shift($parts))] = $parts;
+        }
+
+        return $policy;
     }
 
     /** The text of the one link of the menu to the path. */

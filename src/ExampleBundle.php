@@ -14,5 +14,8 @@ final class ExampleBundle extends AbstractModuleBundle
         if (in_array('members', (array) $builder->getParameter('vereinshafen.modules.enabled'), true)) {
             $container->import($this->getPath() . '/config/members.yaml');
         }
+        if (in_array('finance', (array) $builder->getParameter('vereinshafen.modules.enabled'), true)) {
+            $container->import($this->getPath() . '/config/finance.yaml');
+        }
     }
 }
