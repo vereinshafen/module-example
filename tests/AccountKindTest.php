@@ -45,13 +45,13 @@ final class AccountKindTest extends FinanceTestCase
 
         self::assertResponseRedirects(self::LIST);
         $account = self::stored(Account::class, ['name' => 'Beispiel Nord']);
-        self::assertSame([self::KIND, 'BK-7/a'], [$account->getKind(), $account->getIdentifier()]);
+        self::assertSame([self::KIND, 'BK-7/A'], [$account->getKind(), $account->getIdentifier()]);
     }
 
     #[Test]
     public function KIND_01_ListedWithKind(): void
     {
-        self::storeAccount('Beispiel Nord', kind: self::KIND, identifier: 'BK-7/a');
+        self::storeAccount('Beispiel Nord', kind: self::KIND, identifier: 'BK-7/A');
 
         $page = $this->client->request('GET', self::LIST);
         self::assertResponseStatusCodeSame(200);
@@ -71,7 +71,7 @@ final class AccountKindTest extends FinanceTestCase
             'name' => 'Beispiel Nord',
             'kind' => self::KIND,
             'area' => (string) self::area()->getId(),
-            'identifier' => 'BK-7/a',
+            'identifier' => 'BK-7/A',
             'opening_balance' => '12,50',
             'opening_date' => '01.01.2025',
         ], $replaced);
