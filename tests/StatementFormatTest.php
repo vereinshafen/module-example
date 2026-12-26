@@ -2,11 +2,15 @@
 
 namespace Vereinshafen\Example\Tests;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\DomCrawler\Crawler;
 use Vereinshafen\Core\Tests\Support\FinanceTestCase;
 use Vereinshafen\Core\Tests\Support\GermanTexts;
 use Vereinshafen\Example\Finance\LinesFormat;
+use Vereinshafen\Finance\Account\AccountKinds;
+use Vereinshafen\Finance\Import\ImportRefusal;
+use Vereinshafen\Finance\Import\ImportService;
 use Vereinshafen\Finance\Import\UnreadableEntry;
 use Vereinshafen\Finance\Import\UnreadableFileException;
 use Vereinshafen\Finance\Intake\IncomingBooking;
@@ -118,6 +122,38 @@ final class StatementFormatTest extends FinanceTestCase
         $text = $preview->filter('main')->text();
         self::assertStringContainsString('Zeilenformat des Beispielmoduls', $text);
         self::assertStringContainsString('Das Datum ist kein gültiger Tag der Form JJJJ-MM-TT.', $text);
+    }
+
+    /** @return iterable<string, array{string, ImportRefusal|null}> key of the kind and why the import is refused, null: imported */
+    public static function importKinds(): iterable
+    {
+        yield 'example' => ['example', null];
+        yield 'bank' => [AccountKinds::BANK, null];
+        yield 'cash' => [AccountKinds::CASH, ImportRefusal::NotImportable];
+    }
+
+    #[Test]
+    #[DataProvider('importKinds')]
+    public function KIND_01_ImportByKind(string $kind, ?ImportRefusal $refusal): void
+    {
+        $account = self::storeAccount('Testkonto', kind: $kind);
+        self::actAs();
+        $import = self::service(ImportService::class);
+
+        $token = null;
+        self::assertSame($refusal, self::importRefusalOf(static function () use ($import, $account, &$token): void {
+            $token = $import->upload((int) $account->getId(), self::importFile(self::twoBookings()), 'umsaetze.csv');
+        }));
+
+        if ($refusal !== null) {
+            self::assertSame(0, (int) self::connection()->fetchOne('SELECT COUNT(*) FROM finance__booking'));
+            self::assertSame(0, (int) self::connection()->fetchOne('SELECT COUNT(*) FROM finance__intake'));
+
+            return;
+        }
+        self::assertIsString($token);
+        $import->commit($token);
+        self::assertSame(['b1', 'b2'], self::connection()->fetchFirstColumn('SELECT external_id FROM finance__booking WHERE account_id = ? ORDER BY external_id', [$account->getId()]));
     }
 
     /** The file of IMP-01: the head line, two bookings with CRLF line ends and an empty line. */
