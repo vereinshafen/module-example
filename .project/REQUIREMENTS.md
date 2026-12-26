@@ -178,14 +178,14 @@ until a milestone takes it in.
 | SLOT-01 | 02 | x |
 | SLOT-02 | 02 | x |
 | SLOT-03 | 02 | x |
-| FILE-01 | 03 | |
-| FILE-02 | 03 | |
-| FILE-03 | 03 | |
-| IMP-01 | 03 | |
-| IMP-02 | 03 | |
-| IMP-03 | 03 | |
-| SRC-01 | 03 | |
-| CTRL-01 | 03 | |
-| IMP-04 | 03 | |
-| MOD-11 | 03 | |
-| UI-04 | 03 | |
+| FILE-01 | 03 | x |
+| FILE-02 | 03 | x |
+| FILE-03 | 03 | x |
+| IMP-01 | 03 | x |
+| IMP-02 | 03 | x |
+| IMP-03 | 03 | x |
+| SRC-01 | 03 | x |
+| CTRL-01 | 03 | x |
+| IMP-04 | 03 | x |
+| MOD-11 | 03 | x |
+| UI-04 | 03 | x |

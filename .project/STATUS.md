@@ -12,8 +12,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: 02 A user with the right "Beispielmodul einstellen" saves and clears a notice on the card "Beispielmodul" of the system settings; the notice stands above the pages and on the login page, the login page links to the public page of the module, and the page of a member shows its remark in a section of its own.
-- Next: 03 Files, import format, a source on another server and a script controller
+- Last done: 03 A note can carry a file of up to 1 MB that users with the right download unchanged; the finance import reads the module's line format with numbered German messages for broken lines; the public page shows the logo from the project homepage, which the application allows while the module is on; the note form counts the remaining characters; and a test fails when the application collects something from modules that the module has no example for.
+- Next: all phases of milestone 1 are built
 
 ## Open manual checks
 
@@ -22,7 +22,7 @@ STATUS: IN_PROGRESS
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
 
-- none
+- DOC-02 (03): README.md says how to install a release and how to run the tests, the code style check and the static analysis
 
 ## Open decisions
 

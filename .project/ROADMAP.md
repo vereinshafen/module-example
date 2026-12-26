@@ -14,29 +14,7 @@ Done: adopted from the existing code
 
 - [x] 01 Tests for the existing behaviour (MOD-03, MOD-04, MOD-05, MOD-06, MOD-07, NOTE-02, NOTE-03, NOTE-04, NOTE-05, NOTE-06, MAIL-01, MAIL-02, REM-06, UI-02)
 - [x] 02 Settings card and slots (SET-01, SET-02, SET-03, SLOT-01, SLOT-02, SLOT-03)
-- [ ] 03 Files, import format, a source on another server and a script controller.
-      Requirements: FILE-01, FILE-02, FILE-03, IMP-01, IMP-02, IMP-03,
-      IMP-04, SRC-01, CTRL-01, MOD-11, UI-04.
-      Depends on: 02; MOD-11 after phase B3 of vereinshafen, which
-      removes `ExtensionPoints` and offers what the core collects to tests;
-      FILE-01 and FILE-02 after phase 42 of vereinshafen, whose download
-      takes the owner of the file.
-      Affects: DATA-01 (the table of the notes gains a column; its test
-      stays as it is), README.md (names the file of a note, the import
-      format and the image from the homepage).
-      Success criteria:
-      1. A note saved with a file shows the name of the file in the list,
-         and the link downloads the file unchanged.
-      2. The import of the finance module shows the bookings of a file in
-         the line format of the module in its preview, and reports a
-         broken line with its number.
-      3. The public page of the module shows the logo from
-         `https://vereinshafen.github.io/logo.svg`, and the application
-         allows images from that address while the module is on.
-      4. Everything the application collects from modules has an example
-         in the module, and a test fails when it collects more.
-      5. The form for a new note names the module's script controller
-         for the remaining characters, and the application delivers it.
+- [x] 03 Files, import format, a source on another server and a script controller (FILE-01, FILE-02, FILE-03, IMP-01, IMP-02, IMP-03, IMP-04, SRC-01, CTRL-01, MOD-11, UI-04)
 
 ## Later
 
