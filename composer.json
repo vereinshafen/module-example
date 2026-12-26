@@ -12,7 +12,10 @@
     "extra": {
         "vereinshafen": {
             "module": "Vereinshafen\\Example\\ExampleModule",
-            "requires-core": "^0.1"
+            "requires-core": "^0.1",
+            "sources": {
+                "image": ["https://vereinshafen.github.io"]
+            }
         }
     }
 }
