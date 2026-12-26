@@ -11,20 +11,21 @@ and helpers they need; the application finds them through
 autoconfiguration. The module keeps two tables of its own and
 reaches nothing of the application except through these interfaces.
 
-The measure for "every extension point" is the application's own list,
-`Vereinshafen\Core\Module\ExtensionPoints::all()`, which its developer
-handbook follows heading by heading. Where each point is shown:
+The measure for "every extension point" is what the running application
+collects from modules, as its test helper `ExtensionPointCensus` reports it:
+the tagged interfaces, the delivering methods of the manifest, the places
+of a module (public routes, sources on other servers, style sheets, script
+controllers) and stored files. Where each is shown:
 
-| Extension point (key of the list) | Component |
+| What the application collects | Component |
 |---|---|
-| `route-option-public`, `menu`, `dashboard-widgets` | Navigation and dashboard |
-| `rights` | Manifest and bundle |
-| `lists`, `module-styles`, `file-storage` | Notes |
-| `mail-templates`, `mail-sending` | Mail |
-| `form-extensions`, `messages`, `scheduled-tasks` | Member remarks |
-| `settings-cards`, `slots` | Notice (and the section in Member remarks) |
-| `import-formats` | Statement format |
-| `script-sources` | Manifest and bundle, shown on the public page |
+| public routes, `MenuContributorInterface`, `DashboardWidgetInterface` | Navigation and dashboard |
+| manifest `rights()`, sources on other servers (`image`) | Manifest and bundle, the image shown on the public page |
+| `ListProviderInterface`, style sheets, script controllers, stored files | Notes |
+| manifest `mailTemplates()` | Mail |
+| `ScheduledTaskInterface` (and the member form extension) | Member remarks |
+| `SettingsContributorInterface`, `SlotContributorInterface` | Notice (and the section in Member remarks) |
+| `Finance\Import\FileFormatInterface` (tag `finance.file_format`) | Statement format |
 
 ## Components
 
@@ -89,8 +90,15 @@ handbook follows heading by heading. Where each point is shown:
     `GET /example/file/{id}` (`example_file`, right `example.use`, `id` of
     the note), which answers with `FileDownload::response()` and with 404
     for an unknown note, a note without a file and a file whose content is
-    missing (`FileUnavailableException`)
-- Depends on: core (listing, components, layout, access, file storage)
+    missing (`FileUnavailableException`). `NoteList` gains the column
+    `file`, rendered by `templates/_file.html.twig`
+  - From phase 03, the script controller `example--counter`
+    (`assets/controllers/example/counter_controller.js`, registered by the
+    application from the folder alone): the note form carries
+    `data-controller="example--counter"` with the value `max` 255, the
+    field `text` is its target `field`, and an element right after the row
+    is its target `output`, which shows the German text from the page
+- Depends on: core (listing, components, layout, access, file storage, script controllers)
 
 ### Mail
 
@@ -271,6 +279,10 @@ handbook follows heading by heading. Where each point is shown:
   can register an import format of the finance module, and neither format
   of the application claims a file with the head line of the example; the
   kernel of the tests reads `sources` from the composer.json of the
-  module; `ExtensionPoints::all()` names 16 points and is loadable in a
-  module test; `https://vereinshafen.github.io/logo.svg` is published.
+  module; `https://vereinshafen.github.io/logo.svg` is published.
   Nothing needs a change of the application.
+- Tried on 2026-12-26 for phase 03 (E1 to E6 in
+  `research/EXPERIMENTS.md`): `ExtensionPointCensus` of the application
+  lists what it collects from modules in a module test; a script
+  controller, an image source, a file with a note and an import format
+  work as built.
