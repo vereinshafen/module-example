@@ -9,9 +9,18 @@
 
 # Beispielmodul für Vereinshafen
 
-Dieses Modul zeigt, wie ein Modul für [Vereinshafen](https://github.com/vereinshafen/vereinshafen) aufgebaut ist: eine Seite mit Notizen, eine Karte auf der Startseite, ein Menüeintrag, ein Befehl, eine E-Mail-Vorlage, eine Erweiterung des Mitgliederformulars und eigene Tabellen mit Migrationen. Kopiere es als Ausgangspunkt für ein eigenes Modul.
+Dieses Modul zeigt, wie ein Modul für [Vereinshafen](https://github.com/vereinshafen/vereinshafen) aufgebaut ist: eine Seite mit Notizen, eine Karte auf der Startseite, ein Menüeintrag, ein Befehl, eine E-Mail-Vorlage, eine Erweiterung des Mitgliederformulars, eine Einstellungskarte mit Hinweis, Einschübe in Seiten der Anwendung und eigene Tabellen mit Migrationen. Kopiere es als Ausgangspunkt für ein eigenes Modul.
 
 ![Die Seite des Beispielmoduls in Vereinshafen](.github/branding/example.png)
+
+## Was das Modul in der Anwendung zeigt
+
+- **Einstellungskarte:** Wer das Recht „Beispielmodul einstellen“ hat, findet auf der Einstellungsseite des Systems die Karte „Beispielmodul“. Dort speichert man einen Hinweis von höchstens 255 Zeichen; ein leeres Feld entfernt ihn. Ein längerer Text wird mit einer Meldung abgelehnt und nicht gespeichert. Ohne das Recht sieht man die Karte nicht und kann nichts speichern.
+- **Hinweis:** Der gespeicherte Hinweis steht als einfacher Text über den Seiten der Anwendung und auf der Anmeldeseite. Ohne Hinweis erscheint nichts.
+- **Link auf der Anmeldeseite:** Unter dem Formular steht ein Link „Über das Beispielmodul“ auf die öffentliche Seite des Moduls.
+- **Bemerkung beim Mitglied:** Ist das Modul „members“ eingeschaltet und hat ein Mitglied eine Bemerkung, zeigt dessen Seite sie in einem eigenen Abschnitt „Bemerkung“. Ohne Bemerkung gibt es keinen Abschnitt.
+
+Im Code liegen die Karte in `src/NoticeSettings.php` (ein `SettingsContributorInterface`), Hinweis und Link in `src/ExampleSlots.php` (Slots `core.notice` und `core.login`) und der Abschnitt in `src/Member/RemarkSlot.php` (Slot `members.member.detail`).
 
 ## Ein Release installieren
 
