@@ -1,0 +1,15 @@
+{
+    "name": "vereinshafen/module-example",
+    "type": "vereinshafen-module",
+    "version": "0.1.0",
+    "description": "Notizen, als Vorlage für eigene Module",
+    "license": "AGPL-3.0-only",
+    "require": { "vereinshafen/vereinshafen": "^0.1" },
+    "autoload": { "psr-4": { "Vereinshafen\\Example\\": "src/" } },
+    "extra": {
+        "vereinshafen": {
+            "id": "example",
+            "bundle": "Vereinshafen\\Example\\ExampleModule"
+        }
+    }
+}

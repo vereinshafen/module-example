@@ -1,0 +1,49 @@
+# REQUIREMENTS: module-example
+
+One line per requirement: one checkable capability, its goal in IDEA.md, its
+test level. IDs never change and are not reused.
+
+Test levels: `unit` (checked in code), `e2e` (in a browser), `none` (wiring the
+tests around it cover), `manual` (only what no test can judge).
+
+## Milestone 1
+
+### Notes (`NOTE`)
+
+- NOTE-01 The entry "Notizen" in the menu leads to a page that lists the notes, newest first, and adds one (goal 1) [unit]
+- NOTE-02 An empty note is refused with a message of the module at the field (goal 1) [unit]
+- NOTE-03 The dashboard shows how many notes there are (goal 1) [unit]
+- NOTE-04 The card "Notizen" in the settings takes an address; each new note is mailed to it, without an address nothing is sent; when the mail fails the note stays saved and the page says so (goal 1) [unit]
+- NOTE-05 Notes older than a year are deleted every night (goal 1) [unit]
+- NOTE-06 The command `example:notes` lists the notes (goal 1) [unit]
+- NOTE-07 A listener adds the header `X-Example` to every answer (goal 1) [unit]
+
+### Development (`DEV`)
+
+- DEV-01 Linter and tests run in the repository of the module against the unchanged application, with the style rules of the core (goal 2) [none]
+- DEV-02 A version tag packs the ZIP that the module page takes and publishes it; started by hand it only packs (goal 2) [none]
+
+## Later
+
+- What the later layers of the core add
+
+## Out of scope
+
+| What | Why |
+|------|-----|
+| A page under the settings | it is an ordinary page with `parent` in its menu entry (user, 2027-01-01) |
+| A Stimulus controller | not in the user's list of 2027-01-01 |
+
+## Coverage
+
+| Requirement | Phase | Done |
+|-------------|-------|------|
+| NOTE-01 | 01 | x |
+| NOTE-02 | 01 | x |
+| NOTE-03 | 01 | x |
+| NOTE-04 | 01 | x |
+| NOTE-05 | 01 | x |
+| NOTE-06 | 01 | x |
+| NOTE-07 | 01 | x |
+| DEV-01 | 01 | x |
+| DEV-02 | 01 | x |

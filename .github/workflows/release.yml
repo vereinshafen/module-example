@@ -1,0 +1,27 @@
+# Packs the ZIP that is uploaded on the module page. Started by hand, it only
+# attaches the ZIP to the run; a version tag publishes it as a release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: git archive --prefix=example/ --output=example.zip HEAD
+      - uses: actions/upload-artifact@v7
+        with:
+          path: example.zip
+          archive: false
+      - if: github.ref_type == 'tag'
+        run: gh release create "$GITHUB_REF_NAME" example.zip
+        env:
+          GH_TOKEN: ${{ github.token }}

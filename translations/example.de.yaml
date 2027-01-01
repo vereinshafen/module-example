@@ -1,0 +1,17 @@
+menu:
+    notes: Notizen
+note:
+    title: Notizen
+    new: Neue Notiz
+    list: Alle Notizen
+    none: Es gibt noch keine Notizen.
+    text: Text
+    add: Hinzufügen
+    added: Die Notiz ist gespeichert.
+dashboard:
+    count: '{0} Es gibt noch keine Notizen.|{1} Eine Notiz|]1,Inf[ %count% Notizen'
+settings:
+    title: Notizen
+    recipient: Neue Notizen melden an
+mail:
+    subject: Neue Notiz
