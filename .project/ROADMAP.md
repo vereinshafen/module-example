@@ -8,10 +8,7 @@ Built with layer 1 of the core.
 
 ## Milestone 2: the extension points of layer 2
 
-- [ ] 02 A right of its own. Requirements: NOTE-08. Depends on: 01; built after phase 05 of vereinshafen.
-      Success criteria:
-      1. The administrator sees page, menu entry and block as before; the tests log in.
-      2. A user without the right sees none of them and is refused the page.
+- [x] 02 A right of its own (NOTE-08)
 - [ ] 03 Notes in areas. Requirements: NOTE-09, NOTE-10. Depends on: 02; built after phase 08 of vereinshafen.
       Success criteria:
       1. A user with the right in one area sees and adds notes of that area only.
