@@ -32,9 +32,10 @@ Tabellen, Routen, Befehle und Einstellungen beginnen mit deiner Kennung.
 ## Prüfen
 
 Du brauchst nur Git und Docker mit Compose. `scripts/ci` führt aus, was auch GitHub
-prüft: Linter und Tests. Es holt dafür den Kern nach `~/.cache/vereinshafen-core`,
-hängt das Modul dort ein und ändert am Kern nichts. Welcher Stand des Kerns benutzt
-wird, steht oben in `scripts/ci`.
+prüft. Es holt den Kern nach `~/.cache/vereinshafen-core` und ruft dort
+`scripts/check-module` auf: Der Kern prüft das Modul mit seinem eigenen Linter und
+führt die Tests des Moduls aus. Das Modul braucht dafür keine eigene Konfiguration.
+Welcher Stand des Kerns benutzt wird, steht oben in `scripts/ci`.
 
 ## Installieren
 

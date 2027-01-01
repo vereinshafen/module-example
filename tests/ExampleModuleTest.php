@@ -14,7 +14,7 @@ use Vereinshafen\Mail\Mailer;
 use Vereinshafen\Mail\Model\MailSettings;
 use Vereinshafen\Settings\Settings;
 
-/** Runs in the core, in which the module lies in modules/example and is enabled; see scripts/ci. */
+/** Runs in the core, in which the module is enabled: scripts/check-module of the core. */
 final class ExampleModuleTest extends WebTestCase
 {
     private KernelBrowser $client;

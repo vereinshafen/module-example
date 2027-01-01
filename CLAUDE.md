@@ -189,7 +189,7 @@ conversation, ask when something is unclear.
 ## Build and test commands
 
 PHP runs in the containers of the core only; `scripts/ci` fetches the core to
-`~/.cache/vereinshafen-core` and mounts this folder into it.
+`~/.cache/vereinshafen-core` and calls its `scripts/check-module`.
 
 - Fast tests, linter and CI run: `scripts/ci`
 - Installations: none

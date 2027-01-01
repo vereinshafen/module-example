@@ -1,6 +1,6 @@
 #!/bin/sh
-# Runs everything the CI checks, on GitHub and on a machine of your own: the
-# linter and the tests of the module, inside an unchanged copy of the core.
+# Runs everything the CI checks, on GitHub and on a machine of your own: fetches
+# the core, whose script runs the linter and the tests of this module.
 set -e
 cd "$(dirname "$0")/.."
 
@@ -12,19 +12,5 @@ core="$HOME/.cache/vereinshafen-core"
 [ -d "$core" ] || git clone --quiet https://github.com/vereinshafen/vereinshafen.git "$core"
 git -C "$core" fetch --quiet origin "$core_version"
 git -C "$core" checkout --quiet FETCH_HEAD
-mkdir -p "$core/modules/example"
-echo '["example"]' > "$core/modules/enabled.json"
 
-compose="docker compose -p module-example -f $core/compose.tools.yaml"
-php="$compose run --rm -v $PWD:/app/modules/example php"
-
-$php composer install --no-progress
-$php vendor/bin/php-cs-fixer check --config modules/example/.php-cs-fixer.dist.php
-$php sh -c '! grep -rnE --include="*.php" ".{121,}" modules/example'
-$php bin/console lint:container
-$php bin/console lint:yaml modules/example/translations
-$php bin/console lint:twig modules/example/templates
-$php vendor/bin/phpstan analyse -c modules/example/phpstan.dist.neon --memory-limit=512M
-$php bin/console doctrine:migrations:migrate --no-interaction
-$php bin/console doctrine:schema:validate
-$php vendor/bin/phpunit -c modules/example
+"$core/scripts/check-module" .

@@ -42,4 +42,4 @@ Goals and non-goals are in IDEA.md, the requirements in REQUIREMENTS.md.
 ## Testing
 
 - One test class, `tests/ExampleModuleTest.php`, that runs inside the core with the
-  module in `modules/example`. Code style: the rules in CLAUDE.md of the core.
+  module enabled. Code style: the rules in CLAUDE.md of the core.
