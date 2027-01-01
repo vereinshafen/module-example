@@ -10,7 +10,7 @@
     <twig:Core:Card title="{{ 'note.list'|trans(domain: 'example') }}">
         <table class="table card-table">
             {% for note in notes %}
-                <tr><td>{{ note.createdAt|date('d.m.Y') }}</td><td>{{ note.text }}</td></tr>
+                <tr><td>{{ note.createdAt|date('d.m.Y') }}</td><td>{{ note.text|nl2br }}</td></tr>
             {% else %}
                 <tr><td>{{ 'note.none'|trans(domain: 'example') }}</td></tr>
             {% endfor %}

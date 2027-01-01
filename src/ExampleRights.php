@@ -10,6 +10,6 @@ final class ExampleRights implements RightProviderInterface
 {
     public function rights(): array
     {
-        return [new Right('example.notes', new TranslatableMessage('right.notes', domain: 'example'))];
+        return [new Right('example.notes', new TranslatableMessage('note.right', domain: 'example'))];
     }
 }

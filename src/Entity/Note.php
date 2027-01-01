@@ -3,6 +3,7 @@
 namespace Vereinshafen\Example\Entity;
 
 use DateTimeImmutable;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -15,7 +16,7 @@ class Note
     private int $id;
 
     public function __construct(
-        #[ORM\Column]
+        #[ORM\Column(type: Types::TEXT)]
         private string $text,
         #[ORM\Column]
         private DateTimeImmutable $createdAt

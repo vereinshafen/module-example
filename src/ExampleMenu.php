@@ -11,7 +11,7 @@ final class ExampleMenu implements MenuProviderInterface
     public function menuItems(): array
     {
         return [
-            new MenuItem(new TranslatableMessage('menu.notes', domain: 'example'), 'example_notes', 'example.notes'),
+            new MenuItem(new TranslatableMessage('menu.notes', domain: 'example'), 'example_notes', 'example.notes')
         ];
     }
 }

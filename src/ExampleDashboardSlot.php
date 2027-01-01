@@ -28,8 +28,8 @@ final readonly class ExampleDashboardSlot implements PageSlotInterface
             return '';
         }
 
-        $count = $this->entityManager->getRepository(Note::class)->count();
+        $notes = $this->entityManager->getRepository(Note::class)->findBy([], ['createdAt' => 'DESC'], 3);
 
-        return $this->twig->render('@ExampleModule/dashboard.html.twig', ['count' => $count]);
+        return $this->twig->render('@ExampleModule/dashboard.html.twig', ['notes' => $notes]);
     }
 }

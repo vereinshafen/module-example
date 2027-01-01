@@ -9,12 +9,12 @@ Erweiterungspunkt einmal.
 | Was | Wo |
 |-----|----|
 | Kennung, Version, Bundle-Klasse | `composer.json`, `src/ExampleModule.php` |
-| Eigene Tabelle | `src/Entity/Note.php`, `migrations/` |
+| Eigene Tabelle, Text beliebiger Länge (Spaltentyp `TEXT`) | `src/Entity/Note.php`, `migrations/` |
 | Recht „Notizen verwalten“ (`example.notes`) | `src/ExampleRights.php` |
 | Seite mit Formular, Mail, geschützt durch das Recht | `src/Controller/NoteController.php`, `templates/note/index.html.twig` |
-| Formular mit eigener Fehlermeldung | `src/Form/NoteType.php`, `translations/validators.de.yaml` |
+| Formular mit mehrzeiligem Textfeld und eigener Fehlermeldung | `src/Form/NoteType.php`, `translations/validators.de.yaml` |
 | Menüeintrag, nur mit dem Recht | `src/ExampleMenu.php` |
-| Block auf dem Dashboard, nur mit dem Recht | `src/ExampleDashboardSlot.php`, `templates/dashboard.html.twig` |
+| Block auf dem Dashboard (die drei neuesten Notizen), nur mit dem Recht | `src/ExampleDashboardSlot.php`, `templates/dashboard.html.twig` |
 | Karte in den Einstellungen | `src/ExampleCard.php`, `src/Form/SettingsType.php` |
 | Geplante Aufgabe | `src/Task/NoteCleanupTask.php` |
 | Befehl `example:notes` | `src/Command/ListNotesCommand.php` |
@@ -23,6 +23,24 @@ Erweiterungspunkt einmal.
 
 Die Schnittstellen beschreibt das Handbuch
 [Module entwickeln](https://github.com/vereinshafen/vereinshafen/blob/main/docs/entwickler/module.md).
+
+## Der Text einer Notiz
+
+Eine Notiz kann mehrere Zeilen und beliebig viel Text haben. Das Formular hat ein
+mehrzeiliges Feld (`TextareaType`), die Spalte `text` ist vom Typ `TEXT`, die
+Migration `Version20270102120000_NoteTextToText` stellt eine ältere Spalte darauf um.
+Die Liste auf der Seite „Notizen“ zeigt die Zeilenumbrüche mit dem Twig-Filter `nl2br`
+(er maskiert den Text zuvor, die Ausgabe bleibt sicher). Der Dashboard-Block zeigt
+die drei neuesten Notizen in einer Zeile gekürzt, mit einem Link auf die Seite.
+
+## Eine Tabelle ändern
+
+`Version20270102120000_NoteTextToText` ist das Beispiel, wie ein Modul seine Tabelle
+ändert und die gespeicherten Einträge behält: Die Änderung kommt in eine neue
+Migration, die erste Migration bleibt, wie sie ist, und Entity und Migration ändern
+sich im selben Commit. Die Migration nutzt die Schema-API von Doctrine
+(`Table::modifyColumn`), wie es die Regeln des Kerns verlangen, obwohl Doctrine DBAL
+sie als veraltet markiert.
 
 ## Das Recht „Notizen verwalten“
 

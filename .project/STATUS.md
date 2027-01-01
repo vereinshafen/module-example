@@ -26,7 +26,7 @@ STATUS: IN_PROGRESS
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
 
-- none
+- NOTE-03 (F1): The dashboard block cuts each of the three newest notes to one line and does not widen the page on a phone.
 
 ## Open decisions
 
@@ -36,7 +36,11 @@ STATUS: IN_PROGRESS
      /wcc:project asks them before it builds and takes answers any
      time. -->
 
-- none
+- Q1 (phase F1): Should a migration of a module change a column with plain SQL instead of Doctrine's schema API, now that this API is deprecated?
+  - Context: Doctrine DBAL 4.6 marks the schema API's change methods as deprecated and offers no replacement that works inside a migration (E2); both forms were tried and both keep the notes. The core's rule says migrations use the schema API, so the module follows it and uses the deprecated call, as the first migration already does.
+  - Options: 1. Keep the schema API as the core's rule says and accept the deprecation. 2. Use plain SQL (`ALTER TABLE ... ALTER COLUMN text TYPE TEXT`) in the module and change the core's rule. 3. Ask the core to offer a way of its own.
+  - Recommendation: 1 for now, because it follows the rule of the core; the rule belongs to the core and is decided there, where all modules follow it.
+  - Affects: NOTE-11, the core's "Rules for the code", the README example of a second migration
 
 ## If BLOCKED
 

@@ -33,6 +33,14 @@ in ARCHITECTURE.md or the plan.
 <!-- Entries follow below this line, newest first: a new entry goes
      directly under this comment. -->
 
+## 2027-01-01 The second migration uses the schema API although it is deprecated
+
+- Type: decision
+- Phase: phase F1
+- What: The migration that makes `example_note.text` a TEXT column calls `Table::modifyColumn` of the schema API, deprecated since dbal 4.5, like the first migration does (E2).
+- Why: The core's rule says migrations use Doctrine's schema API, and dbal 4.6 has no form of it without deprecation inside a migration; Q1 asks the user.
+- Cost of change: low
+
 ## 2027-01-01 A note has several lines, and the dashboard shows the newest three
 
 - Type: change

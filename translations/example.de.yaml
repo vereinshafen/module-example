@@ -1,5 +1,3 @@
-right:
-    notes: Notizen verwalten
 menu:
     notes: Notizen
 note:
@@ -10,8 +8,9 @@ note:
     text: Text
     add: Hinzufügen
     added: Die Notiz ist gespeichert.
+    right: Notizen verwalten
 dashboard:
-    count: '{0} Es gibt noch keine Notizen.|{1} Eine Notiz|]1,Inf[ %count% Notizen'
+    all: Alle Notizen ansehen
 settings:
     title: Notizen
     recipient: Neue Notizen melden an

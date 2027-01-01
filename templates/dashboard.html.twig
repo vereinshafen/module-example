@@ -1,3 +1,15 @@
 <twig:Core:Card title="{{ 'note.title'|trans(domain: 'example') }}">
-    <div class="card-body">{{ 'dashboard.count'|trans({'%count%': count}, 'example') }}</div>
+    {% if notes is empty %}
+        <div class="card-body">{{ 'note.none'|trans(domain: 'example') }}</div>
+    {% else %}
+        <div class="list-group list-group-flush">
+            {% for note in notes %}
+                <div class="list-group-item">
+                    <div class="text-secondary">{{ note.createdAt|date('d.m.Y') }}</div>
+                    <div class="text-truncate">{{ note.text }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    <div class="card-footer"><a href="{{ path('example_notes') }}">{{ 'dashboard.all'|trans(domain: 'example') }}</a></div>
 </twig:Core:Card>

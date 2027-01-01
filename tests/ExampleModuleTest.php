@@ -56,14 +56,33 @@ final class ExampleModuleTest extends WebTestCase
         self::assertSelectorTextContains('table', 'Es gibt noch keine Notizen.');
     }
 
-    public function testNOTE_03_DashboardShowsCount(): void
+    public function testNOTE_03_DashboardShowsNewestThree(): void
     {
-        self::storeNote('Boot streichen', '-2 days');
-        self::storeNote('Steg prüfen', '-1 day');
+        self::storeNote('Alte Notiz', '-4 days');
+        self::storeNote('Boot streichen', '-3 days');
+        self::storeNote('Steg prüfen', '-2 days');
+        self::storeNote('Tor schließen', '-1 day');
 
         $this->client->request('GET', '/');
 
-        self::assertSelectorTextContains('.card:contains("Notizen")', '2 Notizen');
+        $entries = $this->client->getCrawler()->filter('.card:contains("Notizen") .list-group-item')
+            ->each(static fn ($entry) => $entry->text());
+        self::assertCount(3, $entries);
+        $expected = [['Tor schließen', '-1 day'], ['Steg prüfen', '-2 days'], ['Boot streichen', '-3 days']];
+        foreach ($expected as $i => [$text, $createdAt]) {
+            self::assertStringContainsString($text, $entries[$i]);
+            self::assertStringContainsString((new DateTimeImmutable($createdAt))->format('d.m.Y'), $entries[$i]);
+        }
+        self::assertSelectorTextNotContains('.card:contains("Notizen")', 'Alte Notiz');
+        $this->client->clickLink('Alle Notizen ansehen');
+        self::assertRouteSame('example_notes');
+    }
+
+    public function testNOTE_03_DashboardWithoutNotes(): void
+    {
+        $this->client->request('GET', '/');
+
+        self::assertSelectorTextContains('.card:contains("Notizen")', 'Es gibt noch keine Notizen.');
     }
 
     public function testNOTE_04_NewNoteMailedToAddressOfSettings(): void
@@ -151,11 +170,62 @@ final class ExampleModuleTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
     }
 
+    public function testNOTE_11_LongNoteWithLinesListed(): void
+    {
+        $first = trim(str_repeat('Boot streichen. ', 20));
+        $second = 'Steg pruefen';
+        $this->client->request('GET', '/example/notes');
+
+        $this->addNote($first . "\n" . $second);
+
+        self::assertSame($first . "<br>\n" . $second, $this->listedText());
+    }
+
+    public function testNOTE_11_ListStaysEscaped(): void
+    {
+        self::storeNote("Der <b>Steg</b>\nist nass", '-1 day');
+
+        $this->client->request('GET', '/example/notes');
+
+        self::assertSelectorNotExists('table td b');
+        self::assertSame("Der &lt;b&gt;Steg&lt;/b&gt;<br>\nist nass", $this->listedText());
+    }
+
+    public function testNOTE_11_CommandPrintsLines(): void
+    {
+        self::storeNote("Boot streichen\nSteg prüfen", '-1 day');
+
+        self::assertSame("Boot streichen\nSteg prüfen\n", $this->runCommand('example:notes'));
+    }
+
+    public function testNOTE_11_MailCarriesLines(): void
+    {
+        // An address of its own for every run, so that only this mail is found.
+        $recipient = uniqid('notiz-') . '@example.org';
+        self::storeMailServer();
+        self::getContainer()->get(Settings::class)->set('example.recipient', $recipient);
+        $this->client->request('GET', '/example/notes');
+
+        $this->addNote("Boot streichen\nSteg prüfen");
+
+        $url = 'http://mailpit:8025/api/v1/search?query=' . urlencode('to:' . $recipient);
+        $mails = json_decode((string) file_get_contents($url), true)['messages'];
+        self::assertCount(1, $mails);
+        $mail = json_decode((string) file_get_contents('http://mailpit:8025/api/v1/message/' . $mails[0]['ID']), true);
+        self::assertSame("Boot streichen\nSteg prüfen", trim(str_replace("\r\n", "\n", $mail['Text'])));
+    }
+
     private function addNote(string $text): void
     {
         $this->client->submitForm('Hinzufügen', ['note[text]' => $text]);
         self::assertResponseRedirects('/example/notes');
         $this->client->followRedirect();
+    }
+
+    /** The markup of the text of the one note in the list. */
+    private function listedText(): string
+    {
+        return trim($this->client->getCrawler()->filter('table td:last-child')->html());
     }
 
     private function runCommand(string $name): string
