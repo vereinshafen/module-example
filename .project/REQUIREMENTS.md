@@ -55,6 +55,6 @@ tests around it cover), `manual` (only what no test can judge).
 | DEV-01 | 01 | x |
 | DEV-02 | 01 | x |
 | NOTE-08 | 02 | x |
-| NOTE-11 | F1 | |
+| NOTE-11 | F1 | x |
 | NOTE-09 | 03 | |
 | NOTE-10 | 03 | |

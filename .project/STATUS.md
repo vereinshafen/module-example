@@ -12,12 +12,13 @@ STATUS: IN_PROGRESS
 - Milestone: 2
 - Phase: -
 - Base branch: wcc/milestone-2
-- Last done: 02 The module brings the right "Notizen verwalten" (example.notes): the administrator sees page, menu entry and dashboard block as before, every other user sees none of them and is refused the page.
-- Next: F1, the user's changes, then the work stops; 03 Notes in areas after phase 08
+- Last done: F1 A note has several lines and any length, and the list shows its line breaks; the dashboard block shows the three newest notes, each cut to one line, with the link "Alle Notizen ansehen".
+- Next: 03 Notes in areas, after phase 08
   of vereinshafen. `core_version` in
   `scripts/ci` names the core's branch `wcc/milestone-2` until that milestone is
   merged, then `main`, and after the core's first release its tag, with the
   handbook link in `README.md`. No release and no version tag before the user asks.
+- The core's `scripts/check-module` refuses a module folder with capitals in its name and hashes every file of the module folder, `.project/` included, so a log written there during a check breaks PHPStan; checks of this module run in a fresh, lowercase worktree.
 
 ## Open manual checks
 
