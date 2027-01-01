@@ -33,6 +33,14 @@ in ARCHITECTURE.md or the plan.
 <!-- Entries follow below this line, newest first: a new entry goes
      directly under this comment. -->
 
+## 2027-01-01 The module follows layer 2 of the core in two phases
+
+- Type: approval
+- Phase: change
+- What: A right of its own after phase 05 of the core, areas and deleting a note after phase 08; the work stops after each. While milestone 2 is built `core_version` in `scripts/ci` names the branch `wcc/milestone-2` of the core, afterwards `main` again.
+- Why: The user approved it with the draft of milestone 2 of the core; from phase 05 on a page without a right is closed.
+- Cost of change: low
+
 ## 2027-01-01 The draft of the module is approved
 
 - Type: decision

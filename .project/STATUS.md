@@ -1,4 +1,4 @@
-STATUS: DONE
+STATUS: READY
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -9,11 +9,11 @@ STATUS: DONE
      what waits for the user under "Open manual checks", what was agreed
      in DECISIONS.md. -->
 
-- Milestone: 1
+- Milestone: 2
 - Phase: -
-- Base branch: main
+- Base branch: wcc/milestone-2
 - Last done: 01, the module with every extension point of layer 1
-- Next: the module grows with layer 2 of the core. After the first release of
+- Next: phase 02, after phase 05 of vereinshafen and when the user says so. After the first release of
   the core, `core_version` in `scripts/ci` changes from the branch
   `main` to the tag of that release, and the link to the handbook in
   `README.md` with it. No release and no version tag before the user asks.

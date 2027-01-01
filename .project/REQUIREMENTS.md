@@ -23,6 +23,12 @@ tests around it cover), `manual` (only what no test can judge).
 - DEV-01 Linter and tests run in the repository of the module against the unchanged application, with the style rules of the core (goal 2) [none]
 - DEV-02 A version tag packs the ZIP that the module page takes and publishes it; started by hand it only packs (goal 2) [none]
 
+## Milestone 2
+
+- NOTE-08 The module brings the right "Notizen verwalten" (`example.notes`); without it the page, its menu entry and the block on the dashboard do not appear (goal 1) [unit]
+- NOTE-09 A note belongs to an area: a new one is given an active area the user has the right for, and the list and the number on the dashboard cover only the areas the user has the right for, archived ones included (goal 1) [unit]
+- NOTE-10 A note is deleted from the list; a note of an area the user has no right for is refused (goal 1) [unit]
+
 ## Later
 
 - What the later layers of the core add
@@ -47,3 +53,6 @@ tests around it cover), `manual` (only what no test can judge).
 | NOTE-07 | 01 | x |
 | DEV-01 | 01 | x |
 | DEV-02 | 01 | x |
+| NOTE-08 | 02 | |
+| NOTE-09 | 03 | |
+| NOTE-10 | 03 | |

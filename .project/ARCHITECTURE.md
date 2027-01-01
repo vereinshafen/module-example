@@ -7,6 +7,10 @@ which file shows which extension point.
   bundle class is empty.
 - `NoteController` saves a note and mails it to the address the settings card
   stored under `example.recipient`. Nothing is sent without an address.
+- Milestone 2: `ExampleRights` brings `example.notes`, which page, menu entry and the
+  dashboard block name; from phase 03 on the right knows areas, `Note` implements
+  `BelongsToAreaInterface`, and the delete action checks the note with
+  `#[IsGranted('example.notes', subject: 'note')]`.
 - `scripts/ci` fetches an unchanged copy of the core and calls its
   `scripts/check-module` with this folder. Linter and tests run there with the
   configuration of the core; the module has none of its own.
