@@ -20,7 +20,7 @@ tests around it cover), `manual` (only what no test can judge).
 
 ### Development (`DEV`)
 
-- DEV-01 Linter and tests run in the repository of the module against the unchanged application, with the style rules of the core (goal 2) [none]
+- DEV-01 Linter and tests run in the repository of the module against the unchanged application, with the style rules of the core; the CI runs them on every push to `main` and `wcc/milestone-*` (goal 2) [none]
 - DEV-02 A version tag packs the ZIP that the module page takes and publishes it; started by hand it only packs (goal 2) [none]
 
 ## Milestone 2

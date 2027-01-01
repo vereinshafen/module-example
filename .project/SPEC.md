@@ -28,7 +28,8 @@ Goals and non-goals are in IDEA.md, the requirements in REQUIREMENTS.md.
 
 - Host: https://github.com/vereinshafen/module-example, public
 - Tool: `gh`
-- CI: `.github/workflows/ci.yml` runs `scripts/ci`
+- CI: `.github/workflows/ci.yml` runs `scripts/ci` on pushes to `main` and
+  `wcc/milestone-*` and on pull requests
 
 ## Publication
 

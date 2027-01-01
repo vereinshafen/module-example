@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'wcc/milestone-*']
   pull_request:
   schedule:
     - cron: '47 4 * * 1'
