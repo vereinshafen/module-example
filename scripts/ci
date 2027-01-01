@@ -6,7 +6,8 @@ cd "$(dirname "$0")/.."
 
 # The branch or tag of the core the module is checked against. The core has no
 # release yet; after its first one this becomes the tag of that release.
-core_version=main
+# Back to `main` when milestone 2 of the core is merged.
+core_version=wcc/milestone-2
 
 core="$HOME/.cache/vereinshafen-core"
 [ -d "$core" ] || git clone --quiet https://github.com/vereinshafen/vereinshafen.git "$core"

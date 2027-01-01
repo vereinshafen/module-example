@@ -13,16 +13,19 @@ use Vereinshafen\Example\Entity\Note;
 use Vereinshafen\Mail\Mailer;
 use Vereinshafen\Mail\Model\MailSettings;
 use Vereinshafen\Settings\Settings;
+use Vereinshafen\Tests\LoggedIn;
 
 /** Runs in the core, in which the module is enabled: scripts/check-module of the core. */
 final class ExampleModuleTest extends WebTestCase
 {
+    use LoggedIn;
+
     private KernelBrowser $client;
 
-    /** Starts with empty tables. The client sends the origin of the page, as a browser does with a form. */
+    /** Starts with empty tables, logged in as the administrator, who holds every right. */
     protected function setUp(): void
     {
-        $this->client = self::createClient(server: ['HTTP_ORIGIN' => 'http://localhost']);
+        $this->client = self::administratorClient();
         $connection = self::getContainer()->get(Connection::class);
         foreach (['example_note', 'setting', 'scheduled_task'] as $table) {
             $connection->createQueryBuilder()->delete($table)->executeStatement();
@@ -125,6 +128,27 @@ final class ExampleModuleTest extends WebTestCase
         $this->client->request('GET', '/');
 
         self::assertResponseHeaderSame('X-Example', 'yes');
+    }
+
+    public function testNOTE_08_EntryAndBlockHiddenWithoutRight(): void
+    {
+        self::storeNote('Boot streichen', '-2 days');
+        $this->client->loginUser(self::createUser('user@example.org', false, self::PASSWORD));
+
+        $this->client->request('GET', '/');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorNotExists('a:contains("Notizen")');
+        self::assertSelectorNotExists('.card:contains("Notizen")');
+    }
+
+    public function testNOTE_08_PageRefusedWithoutRight(): void
+    {
+        $this->client->loginUser(self::createUser('user@example.org', false, self::PASSWORD));
+
+        $this->client->request('GET', '/example/notes');
+
+        self::assertResponseStatusCodeSame(403);
     }
 
     private function addNote(string $text): void

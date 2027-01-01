@@ -8,6 +8,7 @@ use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Vereinshafen\Example\Entity\Note;
@@ -26,6 +27,7 @@ final class NoteController extends AbstractController
     ) {
     }
 
+    #[IsGranted('example.notes')]
     #[Route('/example/notes', name: 'example_notes', methods: ['GET', 'POST'])]
     public function notes(Request $request): Response
     {

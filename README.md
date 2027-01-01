@@ -10,10 +10,11 @@ Erweiterungspunkt einmal.
 |-----|----|
 | Kennung, Version, Bundle-Klasse | `composer.json`, `src/ExampleModule.php` |
 | Eigene Tabelle | `src/Entity/Note.php`, `migrations/` |
-| Seite mit Formular, Mail | `src/Controller/NoteController.php`, `templates/note/index.html.twig` |
+| Recht „Notizen verwalten“ (`example.notes`) | `src/ExampleRights.php` |
+| Seite mit Formular, Mail, geschützt durch das Recht | `src/Controller/NoteController.php`, `templates/note/index.html.twig` |
 | Formular mit eigener Fehlermeldung | `src/Form/NoteType.php`, `translations/validators.de.yaml` |
-| Menüeintrag | `src/ExampleMenu.php` |
-| Block auf dem Dashboard | `src/ExampleDashboardSlot.php`, `templates/dashboard.html.twig` |
+| Menüeintrag, nur mit dem Recht | `src/ExampleMenu.php` |
+| Block auf dem Dashboard, nur mit dem Recht | `src/ExampleDashboardSlot.php`, `templates/dashboard.html.twig` |
 | Karte in den Einstellungen | `src/ExampleCard.php`, `src/Form/SettingsType.php` |
 | Geplante Aufgabe | `src/Task/NoteCleanupTask.php` |
 | Befehl `example:notes` | `src/Command/ListNotesCommand.php` |
@@ -22,6 +23,16 @@ Erweiterungspunkt einmal.
 
 Die Schnittstellen beschreibt das Handbuch
 [Module entwickeln](https://github.com/vereinshafen/vereinshafen/blob/main/docs/entwickler/module.md).
+
+## Das Recht „Notizen verwalten“
+
+Das Modul bringt das Recht `example.notes`. Wer es nicht hat, sieht weder die Seite
+„Notizen“ noch ihren Menüeintrag noch den Block auf dem Dashboard und bekommt beim
+Aufruf der Seite eine Absage. Der Administrator hat es.
+
+Das Recht nennt `ExampleRights`. Dieselbe Kennung steht an der Controller-Methode
+(`#[IsGranted('example.notes')]`), im Menüeintrag (dritter Parameter von `MenuItem`)
+und im Dashboard-Block (`isGranted('example.notes')`).
 
 ## Ein eigenes Modul daraus machen
 
@@ -35,7 +46,11 @@ Du brauchst nur Git und Docker mit Compose. `scripts/ci` führt aus, was auch Gi
 prüft. Es holt den Kern nach `~/.cache/vereinshafen-core` und ruft dort
 `scripts/check-module` auf: Der Kern prüft das Modul mit seinem eigenen Linter und
 führt die Tests des Moduls aus. Das Modul braucht dafür keine eigene Konfiguration.
-Welcher Stand des Kerns benutzt wird, steht oben in `scripts/ci`.
+Welcher Stand des Kerns benutzt wird, steht oben in `scripts/ci`; zurzeit ist es der
+Branch `wcc/milestone-2`, weil das Recht den Kern dieses Meilensteins braucht.
+Die Tests melden sich mit dem Hilfsmittel `LoggedIn` des Kerns an (Trait
+`Vereinshafen\Tests\LoggedIn`): `administratorClient()` liefert einen Client mit dem
+Recht, `userClient()` einen ohne.
 
 ## Installieren
 
