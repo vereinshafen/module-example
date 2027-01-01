@@ -21,7 +21,7 @@ Erweiterungspunkt einmal.
 | Texte | `translations/example.de.yaml` |
 
 Die Schnittstellen beschreibt das Handbuch
-[Module entwickeln](https://github.com/vereinshafen/vereinshafen/blob/wcc/milestone-1/docs/entwickler/module.md).
+[Module entwickeln](https://github.com/vereinshafen/vereinshafen/blob/main/docs/entwickler/module.md).
 
 ## Ein eigenes Modul daraus machen
 

@@ -37,8 +37,8 @@ in ARCHITECTURE.md or the plan.
 
 - Type: decision
 - Phase: 01
-- What: The module keeps notes and shows every extension point once. The controller reads the address and calls `Mailer::send()` itself. Checks run against the branch `wcc/milestone-1` of the core, named in `scripts/ci` only, and against the tag of the core's first release once there is one.
-- Why: The user approved the draft with these changes; `main` of the core has no code yet.
+- What: The module keeps notes and shows every extension point once. The controller reads the address and calls `Mailer::send()` itself. Checks run against the branch `main` of the core, named in `scripts/ci` only, and against the tag of the core's first release once there is one.
+- Why: The user approved the draft with these changes; the core has no release yet.
 - Cost of change: low
 
 ## 2027-01-01 Every text names the translation file of the module

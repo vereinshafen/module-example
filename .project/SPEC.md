@@ -11,7 +11,7 @@ Goals and non-goals are in IDEA.md, the requirements in REQUIREMENTS.md.
 ## References
 
 - The core: https://github.com/vereinshafen/vereinshafen, branch
-  `wcc/milestone-1`. `scripts/ci` fetches it; its variable `core_version` is the
+  `main`. `scripts/ci` fetches it; its variable `core_version` is the
   one place that names the branch for the checks.
 - The interfaces for modules: `docs/entwickler/module.md` of the core
 

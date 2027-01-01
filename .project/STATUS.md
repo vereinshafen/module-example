@@ -15,7 +15,7 @@ STATUS: DONE
 - Last done: 01, the module with every extension point of layer 1
 - Next: the module grows with layer 2 of the core. After the first release of
   the core, `core_version` in `scripts/ci` changes from the branch
-  `wcc/milestone-1` to the tag of that release, and the link to the handbook in
+  `main` to the tag of that release, and the link to the handbook in
   `README.md` with it. No release and no version tag before the user asks.
 
 ## Open manual checks
