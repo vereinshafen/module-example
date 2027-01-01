@@ -13,7 +13,8 @@ STATUS: IN_PROGRESS
 - Phase: -
 - Base branch: wcc/milestone-2
 - Last done: 02 The module brings the right "Notizen verwalten" (example.notes): the administrator sees page, menu entry and dashboard block as before, every other user sees none of them and is refused the page.
-- Next: 03 Notes in areas, after phase 08 of vereinshafen. `core_version` in
+- Next: F1, the user's changes, then the work stops; 03 Notes in areas after phase 08
+  of vereinshafen. `core_version` in
   `scripts/ci` names the core's branch `wcc/milestone-2` until that milestone is
   merged, then `main`, and after the core's first release its tag, with the
   handbook link in `README.md`. No release and no version tag before the user asks.

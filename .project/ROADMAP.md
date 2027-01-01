@@ -9,6 +9,7 @@ Built with layer 1 of the core.
 ## Milestone 2: the extension points of layer 2
 
 - [x] 02 A right of its own (NOTE-08)
+- [ ] F1 Feedback on phase 02. Requirements: NOTE-11. Depends on: 02; built after phase F2 of vereinshafen.
 - [ ] 03 Notes in areas. Requirements: NOTE-09, NOTE-10. Depends on: 02; built after phase 08 of vereinshafen.
       Success criteria:
       1. A user with the right in one area sees and adds notes of that area only.

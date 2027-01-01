@@ -33,6 +33,14 @@ in ARCHITECTURE.md or the plan.
 <!-- Entries follow below this line, newest first: a new entry goes
      directly under this comment. -->
 
+## 2027-01-01 A note has several lines, and the dashboard shows the newest three
+
+- Type: change
+- Phase: feedback on phase 02
+- What: The dashboard block shows three notes and a link instead of a number; `text` becomes `TEXT` with a second migration, although no released installation exists.
+- Why: The user keeps notes in an installation already, and the README shows with it how a module changes its table.
+- Cost of change: medium
+
 ## 2027-01-01 The module follows layer 2 of the core in two phases
 
 - Type: approval

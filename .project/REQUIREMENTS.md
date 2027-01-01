@@ -12,7 +12,7 @@ tests around it cover), `manual` (only what no test can judge).
 
 - NOTE-01 The entry "Notizen" in the menu leads to a page that lists the notes, newest first, and adds one (goal 1) [unit]
 - NOTE-02 An empty note is refused with a message of the module at the field (goal 1) [unit]
-- NOTE-03 The dashboard shows how many notes there are (goal 1) [unit]
+- NOTE-03 The dashboard shows the three newest notes with their date, each cut to one line, and below them the link "Alle Notizen ansehen"; without notes it says "Es gibt noch keine Notizen." (goal 1) [unit]
 - NOTE-04 The card "Notizen" in the settings takes an address; each new note is mailed to it, without an address nothing is sent; when the mail fails the note stays saved and the page says so (goal 1) [unit]
 - NOTE-05 Notes older than a year are deleted every night (goal 1) [unit]
 - NOTE-06 The command `example:notes` lists the notes (goal 1) [unit]
@@ -26,7 +26,8 @@ tests around it cover), `manual` (only what no test can judge).
 ## Milestone 2
 
 - NOTE-08 The module brings the right "Notizen verwalten" (`example.notes`); without it the page, its menu entry and the block on the dashboard do not appear (goal 1) [unit]
-- NOTE-09 A note belongs to an area: a new one is given an active area the user has the right for, and the list and the number on the dashboard cover only the areas the user has the right for, archived ones included (goal 1) [unit]
+- NOTE-11 The text of a note has several lines and any length; the list shows its line breaks (goal 1) [unit]
+- NOTE-09 A note belongs to an area: a new one is given an active area the user has the right for, and the list and the notes on the dashboard cover only the areas the user has the right for, archived ones included (goal 1) [unit]
 - NOTE-10 A note is deleted from the list; a note of an area the user has no right for is refused (goal 1) [unit]
 
 ## Later
@@ -54,5 +55,6 @@ tests around it cover), `manual` (only what no test can judge).
 | DEV-01 | 01 | x |
 | DEV-02 | 01 | x |
 | NOTE-08 | 02 | x |
+| NOTE-11 | F1 | |
 | NOTE-09 | 03 | |
 | NOTE-10 | 03 | |
