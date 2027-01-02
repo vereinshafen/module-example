@@ -3,13 +3,19 @@
 namespace Vereinshafen\Example;
 
 use Symfony\Component\Translation\TranslatableMessage;
-use Vereinshafen\User\Api\RightProviderInterface;
-use Vereinshafen\User\Model\Right;
+use Symfony\Contracts\Translation\TranslatableInterface;
+use Vereinshafen\Access\Api\RightProviderInterface;
+use Vereinshafen\Access\Model\Right;
 
 final class ExampleRights implements RightProviderInterface
 {
     public function rights(): array
     {
         return [new Right('example.notes', new TranslatableMessage('note.right', domain: 'example'))];
+    }
+
+    public function heading(): TranslatableInterface
+    {
+        return new TranslatableMessage('module.name', domain: 'example');
     }
 }

@@ -7,8 +7,8 @@ which file shows which extension point.
   bundle class is empty.
 - `NoteController` saves a note and mails it to the address the settings card
   stored under `example.recipient`. Nothing is sent without an address.
-- Milestone 2: `ExampleRights` brings `example.notes`, which page, menu entry and the
-  dashboard block name; from phase 03 on the right knows areas, `Note` implements
+- Milestone 2: `ExampleRights` brings `example.notes` under the heading "Notizen"; page, menu entry and
+  dashboard block name the right; from phase 03 on the right knows areas, `Note` implements
   `BelongsToAreaInterface`, and the delete action checks the note with
   `#[IsGranted('example.notes', subject: 'note')]`.
 - The column `text` became `TEXT` with a second migration, the first one stays as it is: the

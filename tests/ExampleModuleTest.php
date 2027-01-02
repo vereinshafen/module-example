@@ -10,14 +10,14 @@ use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Console\Tester\CommandTester;
 use Vereinshafen\Example\Entity\Note;
-use Vereinshafen\Mail\Mailer;
-use Vereinshafen\Mail\Model\MailSettings;
 use Vereinshafen\Settings\Settings;
+use Vereinshafen\Tests\ChangesEnvironment;
 use Vereinshafen\Tests\LoggedIn;
 
 /** Runs in the core, in which the module is enabled: scripts/check-module of the core. */
 final class ExampleModuleTest extends WebTestCase
 {
+    use ChangesEnvironment;
     use LoggedIn;
 
     private KernelBrowser $client;
@@ -89,9 +89,8 @@ final class ExampleModuleTest extends WebTestCase
     {
         // An address of its own for every run, so that only this mail is found.
         $recipient = uniqid('notiz-') . '@example.org';
-        self::storeMailServer();
-        $form = $this->client->request('GET', '/settings')->filter('form[name="example"]')->form();
-        $this->client->submit($form, ['example[recipient]' => $recipient]);
+        $card = $this->client->request('GET', '/settings')->filter('.card:contains("Notizen")');
+        $this->client->submit($card->selectButton('Speichern')->form(), ['example[recipient]' => $recipient]);
 
         $this->client->request('GET', '/example/notes');
         $this->addNote('Steg prüfen');
@@ -107,7 +106,7 @@ final class ExampleModuleTest extends WebTestCase
     {
         $this->client->request('GET', '/example/notes');
 
-        // Without a mail server every attempt to send would show an error.
+        // Every attempt to send would show a second message.
         $this->addNote('Steg prüfen');
 
         self::assertSelectorCount(1, '.alert');
@@ -116,6 +115,7 @@ final class ExampleModuleTest extends WebTestCase
 
     public function testNOTE_04_FailedMailLeavesNoteSaved(): void
     {
+        $this->setEnvironmentVariable('MAIL_HOST', null);
         self::getContainer()->get(Settings::class)->set('example.recipient', 'vorstand@example.org');
         $this->client->request('GET', '/example/notes');
 
@@ -202,7 +202,6 @@ final class ExampleModuleTest extends WebTestCase
     {
         // An address of its own for every run, so that only this mail is found.
         $recipient = uniqid('notiz-') . '@example.org';
-        self::storeMailServer();
         self::getContainer()->get(Settings::class)->set('example.recipient', $recipient);
         $this->client->request('GET', '/example/notes');
 
@@ -241,16 +240,6 @@ final class ExampleModuleTest extends WebTestCase
     {
         self::entityManager()->persist(new Note($text, new DateTimeImmutable($createdAt)));
         self::entityManager()->flush();
-    }
-
-    private static function storeMailServer(): void
-    {
-        $mailSettings = new MailSettings();
-        $mailSettings->host = 'mailpit';
-        $mailSettings->port = 1025;
-        $mailSettings->sender = 'vorstand@example.org';
-        $mailSettings->verifyCertificate = false;
-        self::getContainer()->get(Mailer::class)->saveSettings($mailSettings);
     }
 
     private static function entityManager(): EntityManagerInterface

@@ -1,3 +1,5 @@
+module:
+    name: Notizen
 menu:
     notes: Notizen
 note:

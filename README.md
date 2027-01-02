@@ -48,7 +48,8 @@ Das Modul bringt das Recht `example.notes`. Wer es nicht hat, sieht weder die Se
 „Notizen“ noch ihren Menüeintrag noch den Block auf dem Dashboard und bekommt beim
 Aufruf der Seite eine Absage. Der Administrator hat es.
 
-Das Recht nennt `ExampleRights`. Dieselbe Kennung steht an der Controller-Methode
+Das Recht nennt `ExampleRights`, dazu die Überschrift, unter der es in einer Rolle steht: den
+Namen des Moduls, „Notizen“. Dieselbe Kennung steht an der Controller-Methode
 (`#[IsGranted('example.notes')]`), im Menüeintrag (dritter Parameter von `MenuItem`)
 und im Dashboard-Block (`isGranted('example.notes')`).
 
