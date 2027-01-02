@@ -15,6 +15,10 @@ STATUS: IN_PROGRESS
 - Last done: F1 A note has several lines and any length, and the list shows its line breaks; the dashboard block shows the three newest notes, each cut to one line, with the link "Alle Notizen ansehen".
 - After phase F4 of vereinshafen the module follows its new interfaces: the subject `Access`, the
   heading of its group of rights, the mail server from the environment.
+- After F5 of the core and phase 03 the session that talks to the user starts the demo with this module and
+  looks at every new or changed page itself, light and dark, wide and at phone width, for what tests do not
+  notice: missing headings and icons, line breaks, unequal words, hints nobody understands. It fixes small
+  faults at once and names the rest to the user.
 - Next: 03 Notes in areas, released once phase F5 of vereinshafen is pushed; then the work stops, and
   milestone 2 is closed only when the user says so. `core_version` in
   `scripts/ci` names the core's branch `wcc/milestone-2` until that milestone is
