@@ -52,7 +52,7 @@ final class ExampleModuleTest extends WebTestCase
         $this->client->clickLink('Notizen');
         $this->addNote('Steg prüfen');
 
-        self::assertSelectorTextContains('.alert-success', 'Die Notiz ist gespeichert.');
+        self::assertSelectorTextContains('.alert-success', 'Die Notiz ist angelegt.');
         $texts = $this->client->getCrawler()->filter('table td:nth-child(3)')->extract(['_text']);
         self::assertSame(['Steg prüfen', 'Boot streichen'], $texts);
     }
@@ -61,7 +61,7 @@ final class ExampleModuleTest extends WebTestCase
     {
         $this->client->request('GET', '/example/notes');
 
-        $this->client->submitForm('Hinzufügen', ['note[text]' => '']);
+        $this->client->submitForm('Anlegen', ['note[text]' => '']);
 
         self::assertResponseStatusCodeSame(422);
         self::assertSelectorTextSame('form[name="note"] .invalid-feedback', 'Schreib einen Text in die Notiz.');
@@ -121,7 +121,7 @@ final class ExampleModuleTest extends WebTestCase
         $this->addNote('Steg prüfen');
 
         self::assertSelectorCount(1, '.alert');
-        self::assertSelectorTextContains('.alert-success', 'Die Notiz ist gespeichert.');
+        self::assertSelectorTextContains('.alert-success', 'Die Notiz ist angelegt.');
     }
 
     public function testNOTE_04_FailedMailLeavesNoteSaved(): void
@@ -287,7 +287,7 @@ final class ExampleModuleTest extends WebTestCase
         $this->loginAreaUser($youth);
         $crawler = $this->client->request('GET', '/example/notes');
 
-        $form = $crawler->selectButton('Hinzufügen')->form();
+        $form = $crawler->selectButton('Anlegen')->form();
         $form->disableValidation();
         $this->client->submit($form, ['note[area]' => (string) $festival->getId(), 'note[text]' => 'Grill bestellen']);
 
@@ -303,7 +303,7 @@ final class ExampleModuleTest extends WebTestCase
         $this->client->request('GET', '/example/notes');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('body', 'Du hast in keinem offenen Bereich das Recht, Notizen anzulegen.');
+        self::assertSelectorTextContains('body', 'Es gibt keinen Bereich, in dem du eine Notiz anlegen kannst.');
         self::assertSelectorNotExists('form[name="note"]');
     }
 
@@ -413,7 +413,7 @@ final class ExampleModuleTest extends WebTestCase
         if ($area !== null) {
             $fields['note[area]'] = (string) $area->getId();
         }
-        $this->client->submitForm('Hinzufügen', $fields);
+        $this->client->submitForm('Anlegen', $fields);
         self::assertResponseRedirects('/example/notes');
         $this->client->followRedirect();
     }

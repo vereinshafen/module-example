@@ -14,25 +14,36 @@
         </div>
     </twig:Core:Card>
     <twig:Core:Card title="{{ 'note.list'|trans(domain: 'example') }}">
-        <table class="table card-table">
+        <table class="table table-vcenter table-mobile-md card-table">
             {% if notes %}
-                <tr>
-                    <th>{{ 'note.date'|trans(domain: 'example') }}</th>
-                    <th>{{ 'note.area'|trans(domain: 'example') }}</th>
-                    <th>{{ 'note.text'|trans(domain: 'example') }}</th>
-                    <th></th>
-                </tr>
+                <thead>
+                    <tr>
+                        <th>{{ 'note.date'|trans(domain: 'example') }}</th>
+                        <th>{{ 'note.area'|trans(domain: 'example') }}</th>
+                        <th>{{ 'note.text'|trans(domain: 'example') }}</th>
+                        <th><span class="visually-hidden">{{ 'note.action'|trans(domain: 'example') }}</span></th>
+                    </tr>
+                </thead>
             {% endif %}
-            {% for note in notes %}
-                <tr>
-                    <td>{{ note.createdAt|date('d.m.Y') }}</td>
-                    <td>{{ note.area.name }}{% if note.area.archived %}<span class="badge bg-secondary-lt ms-2">{{ 'note.archived'|trans(domain: 'example') }}</span>{% endif %}</td>
-                    <td>{{ note.text|nl2br }}</td>
-                    <td><button class="btn btn-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#delete-note-{{ note.id }}">{{ 'note.delete.button'|trans(domain: 'example') }}</button></td>
-                </tr>
-            {% else %}
-                <tr><td>{{ 'note.none'|trans(domain: 'example') }}</td></tr>
-            {% endfor %}
+            <tbody>
+                {% for note in notes %}
+                    <tr>
+                        <td data-label="{{ 'note.date'|trans(domain: 'example') }}">{{ note.createdAt|date('d.m.Y') }}</td>
+                        <td data-label="{{ 'note.area'|trans(domain: 'example') }}">
+                            <span class="me-1">{{ note.area.name }}</span>
+                            {% if note.area.archived %}<span class="badge bg-secondary-lt">{{ 'note.archived'|trans(domain: 'example') }}</span>{% endif %}
+                        </td>
+                        <td class="text-break" data-label="{{ 'note.text'|trans(domain: 'example') }}">{{ note.text|nl2br }}</td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#delete-note-{{ note.id }}">{{ 'note.delete.button'|trans(domain: 'example') }}</button>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td class="text-secondary">{{ 'note.none'|trans(domain: 'example') }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
         </table>
         {% for note in notes %}
             <div class="modal modal-blur fade" id="delete-note-{{ note.id }}" tabindex="-1" aria-labelledby="delete-note-title-{{ note.id }}" aria-hidden="true">

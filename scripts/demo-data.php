@@ -9,8 +9,6 @@ use Vereinshafen\Area\Entity\Area;
 use Vereinshafen\Example\Entity\Note;
 use Vereinshafen\Kernel;
 
-// Like the demo data of the core: the kernel may send headers, so it runs behind a buffer.
-ob_start();
 require '/app/vendor/autoload.php';
 
 $kernel = new Kernel('prod', false);
@@ -39,5 +37,3 @@ foreach ($notes as [$area, $text, $age]) {
 }
 $role->setRights(array_values(array_unique([...$role->getRights(), 'example.notes'])));
 $entityManager->flush();
-
-ob_end_clean();

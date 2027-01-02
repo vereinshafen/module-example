@@ -10,10 +10,11 @@ note:
     text: Text
     area: Bereich
     date: Datum
+    action: Aktion
     archived: archiviert
-    no_area: Du hast in keinem offenen Bereich das Recht, Notizen anzulegen.
-    add: Hinzufügen
-    added: Die Notiz ist gespeichert.
+    no_area: Es gibt keinen Bereich, in dem du eine Notiz anlegen kannst. In archivierten Bereichen geht das nicht.
+    add: Anlegen
+    added: Die Notiz ist angelegt.
     deleted: Die Notiz ist gelöscht.
     delete:
         button: Löschen
