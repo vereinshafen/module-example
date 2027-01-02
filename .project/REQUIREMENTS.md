@@ -27,8 +27,9 @@ tests around it cover), `manual` (only what no test can judge).
 
 - NOTE-08 The module brings the right "Notizen verwalten" (`example.notes`); without it the page, its menu entry and the block on the dashboard do not appear (goal 1) [unit]
 - NOTE-11 The text of a note has several lines and any length; the list shows its line breaks (goal 1) [unit]
-- NOTE-09 A note belongs to an area: a new one is given an active area the user has the right for, and the list and the notes on the dashboard cover only the areas the user has the right for, archived ones included (goal 1) [unit]
-- NOTE-10 A note is deleted from the list; a note of an area the user has no right for is refused (goal 1) [unit]
+- NOTE-09 Every note belongs to exactly one area, and the right `example.notes` holds per area, one right for seeing, adding and deleting. A new note is given one of the areas that are not archived and in which the user holds the right; where there is none, a hint stands in place of the form. The list, which names the area of each note, and the block on the dashboard show only notes of areas in which the user holds the right, archived ones included. The command, the nightly task and the mail on a new note cover all areas (goal 1) [unit]
+- NOTE-10 Every note in the list has "Löschen", which asks first as UI-SPEC.md of the core says; a note of an area in which the user does not hold the right is refused with 403 by its address (goal 1) [unit]
+- DEV-03 `scripts/demo-data.php` stores invented notes in "Jugend", in "Sommerfest" and in the archived area of the demo of the core and gives the role "Jugendleitung" the right for notes; it is not in the ZIP one uploads (goal 1) [none]
 
 ## Later
 
@@ -58,3 +59,4 @@ tests around it cover), `manual` (only what no test can judge).
 | NOTE-11 | F1 | x |
 | NOTE-09 | 03 | |
 | NOTE-10 | 03 | |
+| DEV-03 | 03 | |

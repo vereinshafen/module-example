@@ -33,6 +33,14 @@ in ARCHITECTURE.md or the plan.
 <!-- Entries follow below this line, newest first: a new entry goes
      directly under this comment. -->
 
+## 2027-01-02 Notes lie in areas, with one right for all
+
+- Type: approval
+- Phase: change
+- What: `example.notes` becomes a right per area for seeing, adding and deleting; the migration that creates the table gets the area and a later timestamp instead of a third migration, which could not fill a required column for stored notes.
+- Why: The user's decision; old notes need not be kept, and a template must not show a migration that fails with data.
+- Cost of change: medium
+
 ## 2027-01-01 The second migration uses the schema API although it is deprecated
 
 - Type: approval

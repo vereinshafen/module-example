@@ -11,6 +11,9 @@ which file shows which extension point.
   dashboard block name the right; from phase 03 on the right knows areas, `Note` implements
   `BelongsToAreaInterface`, and the delete action checks the note with
   `#[IsGranted('example.notes', subject: 'note')]`.
+- `Note` has a relation to `Area` of the core with a foreign key and without `onDelete`: areas are only
+  archived. The migration that creates the table holds it and carries a later timestamp than the table `area`
+  (`Version20270102100050_CreateArea`); there is no installation whose notes would have to be kept.
 - The column `text` became `TEXT` with a second migration, the first one stays as it is: the
   example of how a module changes its table and keeps its entries.
 - `scripts/ci` fetches an unchanged copy of the core and calls its

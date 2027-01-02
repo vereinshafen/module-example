@@ -192,4 +192,10 @@ PHP runs in the containers of the core only; `scripts/ci` fetches the core to
 `~/.cache/vereinshafen-core` and calls its `scripts/check-module`.
 
 - Fast tests, linter and CI run: `scripts/ci`
+- "Build and test commands" in the CLAUDE.md of the core says who runs what; the same holds
+  here: reviewers and the verifier start NO tests, they read the log of the last run, whose path
+  every order to them names. At the end of a phase everything runs once, in `scripts/ci`, after
+  handbooks and corrections are finished.
+- The demo of the core (ports 8080 and 8025) is started by the session that talks to the user,
+  with `scripts/demo ../module-example` in the core.
 - Installations: none
