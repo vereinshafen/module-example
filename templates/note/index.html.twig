@@ -3,17 +3,56 @@
 {% block title %}{{ 'note.title'|trans(domain: 'example') }} - {{ parent() }}{% endblock %}
 
 {% block body %}
-    <h1 class="page-title mb-3">{{ 'note.title'|trans(domain: 'example') }}</h1>
+    <twig:Core:PageTitle title="{{ 'note.title'|trans(domain: 'example') }}" />
     <twig:Core:Card title="{{ 'note.new'|trans(domain: 'example') }}">
-        <div class="card-body">{{ form(form) }}</div>
+        <div class="card-body">
+            {% if form %}
+                {{ form(form) }}
+            {% else %}
+                {{ 'note.no_area'|trans(domain: 'example') }}
+            {% endif %}
+        </div>
     </twig:Core:Card>
     <twig:Core:Card title="{{ 'note.list'|trans(domain: 'example') }}">
         <table class="table card-table">
+            {% if notes %}
+                <tr>
+                    <th>{{ 'note.date'|trans(domain: 'example') }}</th>
+                    <th>{{ 'note.area'|trans(domain: 'example') }}</th>
+                    <th>{{ 'note.text'|trans(domain: 'example') }}</th>
+                    <th></th>
+                </tr>
+            {% endif %}
             {% for note in notes %}
-                <tr><td>{{ note.createdAt|date('d.m.Y') }}</td><td>{{ note.text|nl2br }}</td></tr>
+                <tr>
+                    <td>{{ note.createdAt|date('d.m.Y') }}</td>
+                    <td>{{ note.area.name }}{% if note.area.archived %}<span class="badge bg-secondary-lt ms-2">{{ 'note.archived'|trans(domain: 'example') }}</span>{% endif %}</td>
+                    <td>{{ note.text|nl2br }}</td>
+                    <td><button class="btn btn-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#delete-note-{{ note.id }}">{{ 'note.delete.button'|trans(domain: 'example') }}</button></td>
+                </tr>
             {% else %}
                 <tr><td>{{ 'note.none'|trans(domain: 'example') }}</td></tr>
             {% endfor %}
         </table>
+        {% for note in notes %}
+            <div class="modal modal-blur fade" id="delete-note-{{ note.id }}" tabindex="-1" aria-labelledby="delete-note-title-{{ note.id }}" aria-hidden="true">
+                <div class="modal-dialog modal-sm modal-dialog-centered">
+                    <form class="modal-content" method="post" action="{{ path('example_notes_delete', {id: note.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="delete-note-title-{{ note.id }}">{{ 'note.delete.title'|trans(domain: 'example') }}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'note.delete.cancel'|trans(domain: 'example') }}"></button>
+                        </div>
+                        <div class="modal-body">
+                            {{ 'note.delete.question'|trans({'%date%': note.createdAt|date('d.m.Y'), '%area%': note.area.name}, 'example') }}
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn me-auto" data-bs-dismiss="modal">{{ 'note.delete.cancel'|trans(domain: 'example') }}</button>
+                            <button type="submit" class="btn btn-danger">{{ 'note.delete.confirm'|trans(domain: 'example') }}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
     </twig:Core:Card>
 {% endblock %}

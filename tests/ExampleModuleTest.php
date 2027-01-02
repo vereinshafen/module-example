@@ -9,6 +9,7 @@ use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Console\Tester\CommandTester;
+use Vereinshafen\Area\Entity\Area;
 use Vereinshafen\Example\Entity\Note;
 use Vereinshafen\Settings\Settings;
 use Vereinshafen\Tests\ChangesEnvironment;
@@ -22,7 +23,10 @@ final class ExampleModuleTest extends WebTestCase
 
     private KernelBrowser $client;
 
-    /** Starts with empty tables, logged in as the administrator, who holds every right. */
+    /** The area in which storeNote() stores unless it is given another. */
+    private static Area $area;
+
+    /** Starts with empty tables, logged in as the administrator, who holds every right, and the area "Verein". */
     protected function setUp(): void
     {
         $this->client = self::administratorClient();
@@ -30,6 +34,14 @@ final class ExampleModuleTest extends WebTestCase
         foreach (['example_note', 'setting', 'scheduled_task'] as $table) {
             $connection->createQueryBuilder()->delete($table)->executeStatement();
         }
+        self::$area = self::createArea('Verein');
+    }
+
+    /** The login of the next test empties the table area, to which the notes refer. */
+    protected function tearDown(): void
+    {
+        self::getContainer()->get(Connection::class)->createQueryBuilder()->delete('example_note')->executeStatement();
+        parent::tearDown();
     }
 
     public function testNOTE_01_MenuLeadsToNotesNewestFirst(): void
@@ -41,7 +53,7 @@ final class ExampleModuleTest extends WebTestCase
         $this->addNote('Steg prüfen');
 
         self::assertSelectorTextContains('.alert-success', 'Die Notiz ist gespeichert.');
-        $texts = $this->client->getCrawler()->filter('table td:last-child')->extract(['_text']);
+        $texts = $this->client->getCrawler()->filter('table td:nth-child(3)')->extract(['_text']);
         self::assertSame(['Steg prüfen', 'Boot streichen'], $texts);
     }
 
@@ -96,8 +108,7 @@ final class ExampleModuleTest extends WebTestCase
         $this->addNote('Steg prüfen');
 
         self::assertAnySelectorTextContains('.alert-success', $recipient);
-        $url = 'http://mailpit:8025/api/v1/search?query=' . urlencode('to:' . $recipient);
-        $mails = json_decode((string) file_get_contents($url), true)['messages'];
+        $mails = self::mailsTo($recipient);
         self::assertSame(['Neue Notiz'], array_column($mails, 'Subject'));
         self::assertSame('Steg prüfen', trim($mails[0]['Snippet']));
     }
@@ -207,16 +218,202 @@ final class ExampleModuleTest extends WebTestCase
 
         $this->addNote("Boot streichen\nSteg prüfen");
 
-        $url = 'http://mailpit:8025/api/v1/search?query=' . urlencode('to:' . $recipient);
-        $mails = json_decode((string) file_get_contents($url), true)['messages'];
+        $mails = self::mailsTo($recipient);
         self::assertCount(1, $mails);
         $mail = json_decode((string) file_get_contents('http://mailpit:8025/api/v1/message/' . $mails[0]['ID']), true);
         self::assertSame("Boot streichen\nSteg prüfen", trim(str_replace("\r\n", "\n", $mail['Text'])));
     }
 
-    private function addNote(string $text): void
+    public function testNOTE_09_ListShowsOnlyNotesOfOwnAreas(): void
     {
-        $this->client->submitForm('Hinzufügen', ['note[text]' => $text]);
+        $youth = self::createArea('Jugend');
+        self::storeNote('Zeltlager planen', '-1 day', $youth);
+        self::storeNote('Grill bestellen', '-1 day', self::createArea('Sommerfest'));
+        $this->loginAreaUser($youth);
+
+        $this->client->request('GET', '/example/notes');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('table tr:contains("Zeltlager planen")', 'Jugend');
+        self::assertSelectorTextNotContains('table', 'Grill bestellen');
+        self::assertSelectorTextNotContains('table', 'Sommerfest');
+    }
+
+    public function testNOTE_09_ListIncludesArchivedArea(): void
+    {
+        $youth = self::createArea('Jugend');
+        $archived = self::createArea('Sommerfest 2025', true);
+        self::storeNote('Abrechnung ablegen', '-1 day', $archived);
+        $this->loginAreaUser($youth, $archived);
+
+        $this->client->request('GET', '/example/notes');
+
+        $row = 'table tr:contains("Abrechnung ablegen")';
+        self::assertSelectorTextContains($row, 'Sommerfest 2025');
+        self::assertSelectorTextSame($row . ' .badge', 'archiviert');
+    }
+
+    public function testNOTE_09_FormOffersOpenAreasWithRight(): void
+    {
+        $youth = self::createArea('Jugend');
+        self::createArea('Sommerfest');
+        $archived = self::createArea('Sommerfest 2025', true);
+        $this->loginAreaUser($youth, $archived);
+
+        $this->client->request('GET', '/example/notes');
+
+        $choices = $this->client->getCrawler()->filter('select[name="note[area]"] option:not([value=""])')
+            ->extract(['_text']);
+        self::assertSame(['Jugend'], array_map('trim', $choices));
+    }
+
+    public function testNOTE_09_NewNoteStoredInChosenArea(): void
+    {
+        $youth = self::createArea('Jugend');
+        $this->client->request('GET', '/example/notes');
+
+        $this->addNote('Zeltlager planen', $youth);
+
+        $notes = self::storedNotes();
+        self::assertCount(1, $notes);
+        self::assertSame('Jugend', $notes[0]->getArea()->getName());
+        self::assertSelectorTextContains('table tr:contains("Zeltlager planen")', 'Jugend');
+    }
+
+    public function testNOTE_09_ForeignAreaRefused(): void
+    {
+        $youth = self::createArea('Jugend');
+        $festival = self::createArea('Sommerfest');
+        $this->loginAreaUser($youth);
+        $crawler = $this->client->request('GET', '/example/notes');
+
+        $form = $crawler->selectButton('Hinzufügen')->form();
+        $form->disableValidation();
+        $this->client->submit($form, ['note[area]' => (string) $festival->getId(), 'note[text]' => 'Grill bestellen']);
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorExists('select[name="note[area]"].is-invalid');
+        self::assertSame([], self::storedNotes());
+    }
+
+    public function testNOTE_09_HintWithoutOpenArea(): void
+    {
+        $this->loginAreaUser(self::createArea('Sommerfest 2025', true));
+
+        $this->client->request('GET', '/example/notes');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Du hast in keinem offenen Bereich das Recht, Notizen anzulegen.');
+        self::assertSelectorNotExists('form[name="note"]');
+    }
+
+    public function testNOTE_09_DashboardShowsOnlyOwnAreas(): void
+    {
+        $youth = self::createArea('Jugend');
+        $archived = self::createArea('Sommerfest 2025', true);
+        self::storeNote('Zeltlager planen', '-1 day', $youth);
+        self::storeNote('Abrechnung ablegen', '-2 days', $archived);
+        self::storeNote('Grill bestellen', '-1 day', self::createArea('Sommerfest'));
+        $this->loginAreaUser($youth, $archived);
+
+        $this->client->request('GET', '/');
+
+        $block = '.card:contains("Notizen")';
+        self::assertSelectorTextContains($block, 'Zeltlager planen');
+        self::assertSelectorTextContains($block, 'Abrechnung ablegen');
+        self::assertSelectorTextNotContains($block, 'Grill bestellen');
+    }
+
+    public function testNOTE_09_CommandAndTaskCoverAllAreas(): void
+    {
+        $youth = self::createArea('Jugend');
+        $festival = self::createArea('Sommerfest');
+        self::storeNote('Alt Jugend', '-1 year -1 day', $youth);
+        self::storeNote('Alt Sommerfest', '-1 year -1 day', $festival);
+        self::storeNote('Neu Jugend', '-1 day', $youth);
+        self::storeNote('Neu Sommerfest', '-1 day', $festival);
+
+        $this->runCommand('app:cron');
+
+        $lines = explode("\n", trim($this->runCommand('example:notes')));
+        sort($lines);
+        self::assertSame(['Neu Jugend', 'Neu Sommerfest'], $lines);
+    }
+
+    public function testNOTE_09_MailOnNoteOfAreaUser(): void
+    {
+        // An address of its own for every run, so that only this mail is found.
+        $recipient = uniqid('notiz-') . '@example.org';
+        self::getContainer()->get(Settings::class)->set('example.recipient', $recipient);
+        $youth = self::createArea('Jugend');
+        $this->loginAreaUser($youth);
+        $this->client->request('GET', '/example/notes');
+
+        $this->addNote('Zeltlager planen', $youth);
+
+        $mails = self::mailsTo($recipient);
+        self::assertSame(['Neue Notiz'], array_column($mails, 'Subject'));
+        self::assertSame('Zeltlager planen', trim($mails[0]['Snippet']));
+    }
+
+    public function testNOTE_10_DeleteAfterDialog(): void
+    {
+        $youth = self::createArea('Jugend');
+        $note = self::storeNote('Zeltlager planen', '-2 days', $youth);
+        $this->loginAreaUser($youth);
+        $crawler = $this->client->request('GET', '/example/notes');
+
+        $button = $crawler->filter('table tr:contains("Zeltlager planen") [data-bs-toggle="modal"]');
+        self::assertSame('Löschen', trim($button->text()));
+        $dialog = $crawler->filter((string) $button->attr('data-bs-target'));
+        self::assertStringContainsString($note->getCreatedAt()->format('d.m.Y'), $dialog->text());
+        self::assertStringContainsString('Jugend', $dialog->text());
+        $this->client->submit($dialog->filter(self::deleteForm($note))->form());
+
+        self::assertResponseRedirects('/example/notes');
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('.alert-success', 'Die Notiz ist gelöscht.');
+        self::assertSame([], self::storedNotes());
+    }
+
+    public function testNOTE_10_NoteOfForeignAreaRefused(): void
+    {
+        $youth = self::createArea('Jugend');
+        $own = self::storeNote('Zeltlager planen', '-1 day', $youth);
+        $foreign = self::storeNote('Grill bestellen', '-1 day', self::createArea('Sommerfest'));
+        $this->loginAreaUser($youth);
+        $crawler = $this->client->request('GET', '/example/notes');
+        $token = $crawler->filter(self::deleteForm($own) . ' input[name="_token"]')->attr('value');
+
+        $this->client->request('POST', '/example/notes/' . $foreign->getId() . '/delete', ['_token' => $token]);
+
+        self::assertResponseStatusCodeSame(403);
+        self::assertCount(2, self::storedNotes());
+    }
+
+    public function testNOTE_10_InvalidTokenDeletesNothing(): void
+    {
+        $note = self::storeNote('Zeltlager planen', '-1 day');
+
+        $this->client->request('POST', '/example/notes/' . $note->getId() . '/delete', ['_token' => 'falsch']);
+
+        self::assertResponseRedirects('/example/notes');
+        $this->client->followRedirect();
+        self::assertSelectorTextContains(
+            '.alert-danger',
+            'Die Notiz wurde nicht gelöscht. Bitte versuche es noch einmal.'
+        );
+        self::assertCount(1, self::storedNotes());
+    }
+
+    /** Adds the note in the given area, or in the one the form offers first. */
+    private function addNote(string $text, ?Area $area = null): void
+    {
+        $fields = ['note[text]' => $text];
+        if ($area !== null) {
+            $fields['note[area]'] = (string) $area->getId();
+        }
+        $this->client->submitForm('Hinzufügen', $fields);
         self::assertResponseRedirects('/example/notes');
         $this->client->followRedirect();
     }
@@ -224,7 +421,7 @@ final class ExampleModuleTest extends WebTestCase
     /** The markup of the text of the one note in the list. */
     private function listedText(): string
     {
-        return trim($this->client->getCrawler()->filter('table td:last-child')->html());
+        return trim($this->client->getCrawler()->filter('table td:nth-child(3)')->html());
     }
 
     private function runCommand(string $name): string
@@ -236,10 +433,50 @@ final class ExampleModuleTest extends WebTestCase
         return $tester->getDisplay();
     }
 
-    private static function storeNote(string $text, string $createdAt): void
+    /** Logs the client in as a user holding a role with the right example.notes in these areas only. */
+    private function loginAreaUser(Area ...$areas): void
     {
-        self::entityManager()->persist(new Note($text, new DateTimeImmutable($createdAt)));
+        $user = self::createUser('jugend@example.org', false, self::PASSWORD);
+        $role = self::createRole('Jugendleitung', ['example.notes']);
+        foreach ($areas as $area) {
+            self::grantRole($role, $user, $area);
+        }
+        $this->client->loginUser($user);
+    }
+
+    /** The selector of the form that deletes the note. */
+    private static function deleteForm(Note $note): string
+    {
+        return 'form[action="/example/notes/' . $note->getId() . '/delete"]';
+    }
+
+    /** Stores the note in the given area, or in "Verein". */
+    private static function storeNote(string $text, string $createdAt, ?Area $area = null): Note
+    {
+        // The area may come from an earlier request, whose entity manager is gone.
+        $reference = self::entityManager()->getReference(Area::class, ($area ?? self::$area)->getId());
+        assert($reference !== null);
+        $note = new Note($reference, $text, new DateTimeImmutable($createdAt));
+        self::entityManager()->persist($note);
         self::entityManager()->flush();
+
+        return $note;
+    }
+
+    /** @return list<Note> the notes as the database holds them now */
+    private static function storedNotes(): array
+    {
+        self::entityManager()->clear();
+
+        return self::entityManager()->getRepository(Note::class)->findAll();
+    }
+
+    /** @return list<array<string, mixed>> the mails Mailpit holds for the address */
+    private static function mailsTo(string $recipient): array
+    {
+        $url = 'http://mailpit:8025/api/v1/search?query=' . urlencode('to:' . $recipient);
+
+        return json_decode((string) file_get_contents($url), true)['messages'];
     }
 
     private static function entityManager(): EntityManagerInterface

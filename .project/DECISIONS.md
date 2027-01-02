@@ -80,3 +80,19 @@ in ARCHITECTURE.md or the plan.
 - What: Templates write `|trans(domain: 'example')`, not `trans_default_domain`.
 - Why: `trans_default_domain` does not reach the content of `Core:Card`, which is a template of its own; the key would show instead of the text.
 - Cost of change: low
+
+## 2027-01-02 A note is deleted by a POST to its own address
+
+- Type: assumption
+- Phase: phase 03
+- What: "Löschen" opens a Tabler dialog and posts to `/example/notes/{id}/delete` (route `example_notes_delete`); an unknown note gives 404, one of an area without the right 403.
+- Why: It follows the handbook of the core and keeps the menu entry marked.
+- Cost of change: medium
+
+## 2027-01-02 The create migration of notes moves after the one of areas
+
+- Type: assumption
+- Phase: phase 03
+- What: `Version20270101120000_CreateNote` becomes `Version20270102110000_CreateNote`, with `area_id` not null and a foreign key to `area` without `onDelete`.
+- Why: Migrations run by timestamp and the table refers to `area`; no installation holds an earlier state.
+- Cost of change: medium

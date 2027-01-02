@@ -8,8 +8,20 @@ note:
     list: Alle Notizen
     none: Es gibt noch keine Notizen.
     text: Text
+    area: Bereich
+    date: Datum
+    archived: archiviert
+    no_area: Du hast in keinem offenen Bereich das Recht, Notizen anzulegen.
     add: Hinzufügen
     added: Die Notiz ist gespeichert.
+    deleted: Die Notiz ist gelöscht.
+    delete:
+        button: Löschen
+        title: Notiz löschen
+        question: 'Die Notiz vom %date% im Bereich %area% wird gelöscht. Das lässt sich nicht rückgängig machen.'
+        cancel: Abbrechen
+        confirm: Löschen
+        refused: Die Notiz wurde nicht gelöscht. Bitte versuche es noch einmal.
     right: Notizen verwalten
 dashboard:
     all: Alle Notizen ansehen
